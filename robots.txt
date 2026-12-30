@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ghost1298op-max.github.io/psp-arabic-vault/sitemap.xml
