@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PSP Arabic Vault — أرشيف ألعاب PSP المعربة</title>
-  <meta name="description" content="مكتبة ألعاب PSP المعربة مع أغلفة كاملة، صور من داخل التجربة، تفاصيل التعريب، روابط التحميل، ومقاطع فيديو." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f8cff'/%3E%3Cstop offset='100%25' stop-color='%2300d4aa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c101a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ccircle cx='22' cy='32' r='8' fill='none' stroke='%23e8eefc' stroke-width='3'/%3E%3Cpath d='M39 23h6v6h6v6h-6v6h-6v-6h-6v-6h6z' fill='%2300d4aa'/%3E%3C/svg%3E" />
+  <title>خزنة PSP العربية — أرشيف ألعاب PSP المعربة</title>
+  <meta name="description" content="مكتبة ألعاب PSP المعربة مع أغلفة، صور من داخل التجربة، تفاصيل التعريب، المنصة، روابط التحميل، ومقاطع فيديو." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23121b33'/%3E%3Cstop offset='100%25' stop-color='%23090d18'/%3E%3C/linearGradient%3E%3ClinearGradient id='ac' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23bg)'/%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='none' stroke='url(%23ac)' stroke-width='2.2' opacity='0.85'/%3E%3Cpath d='M18 32h12M24 26v12' stroke='%2334d399' stroke-width='3.6' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='27' r='3.2' fill='%2338bdf8'/%3E%3Ccircle cx='47' cy='33' r='3.2' fill='%23eef3ff'/%3E%3Ccircle cx='37' cy='33' r='3.2' fill='%23eef3ff'/%3E%3Ccircle cx='42' cy='39' r='3.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #0b0f19;
@@ -13,8 +13,8 @@
       --panel-2: #192238;
       --text: #eef3ff;
       --muted: #a4b5d6;
-      --accent: #4f8cff;
-      --accent-2: #00d4aa;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
       --border: rgba(255, 255, 255, 0.1);
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       --radius: 16px;
@@ -25,7 +25,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at top right, rgba(79, 140, 255, 0.14), transparent 45%), var(--bg);
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 45%), var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       line-height: 1.65;
@@ -60,14 +60,15 @@
     .app-icon {
       width: 42px;
       height: 42px;
-      border-radius: 12px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #09101d;
-      font-weight: 800;
-      font-size: 0.9rem;
+      color: #07111e;
+      font-weight: 900;
+      font-size: 0.85rem;
       flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(52, 211, 153, 0.25);
     }
 
     .brand-title {
@@ -179,25 +180,19 @@
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: rgba(79, 140, 255, 0.5);
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
+    /* غلاف كامل بدون حواف مربع داخلي أو قصّ مشوّه */
     .cover-wrap {
-      background: #090d16;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      min-height: 270px;
+      width: 100%;
+      background: var(--panel-2);
+      overflow: hidden;
     }
 
     .cover-wrap img {
-      max-width: 100%;
-      max-height: 310px;
-      width: auto;
+      width: 100%;
       height: auto;
-      object-fit: contain;
-      border-radius: 10px;
       display: block;
     }
 
@@ -205,13 +200,13 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       flex: 1;
     }
 
     .card-title { margin: 0; font-size: 1rem; font-weight: 700; }
     .card-sub { margin: 0; font-size: 0.78rem; color: var(--accent-2); }
-    .translator-line { margin: 0; font-size: 0.8rem; color: #dbe7ff; }
+    .meta-line { margin: 0; font-size: 0.8rem; color: #dbe7ff; }
 
     .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 
@@ -219,9 +214,9 @@
       font-size: 0.72rem;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(79, 140, 255, 0.14);
-      color: #cfe0ff;
-      border: 1px solid rgba(79, 140, 255, 0.25);
+      background: rgba(56, 189, 248, 0.14);
+      color: #d6f1ff;
+      border: 1px solid rgba(56, 189, 248, 0.25);
     }
 
     .card-desc {
@@ -344,22 +339,11 @@
       gap: 6px;
       padding: 9px 14px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), #366fe0);
+      background: linear-gradient(135deg, var(--accent), #0284c7);
       color: #fff;
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 600;
-    }
-
-    .dl-disabled {
-      display: inline-flex;
-      align-items: center;
-      padding: 9px 14px;
-      border-radius: 11px;
-      background: var(--panel-2);
-      color: var(--muted);
-      border: 1px dashed var(--border);
-      font-size: 0.86rem;
     }
 
     .section-heading { margin: 16px 0 10px; font-size: 0.98rem; color: var(--accent-2); }
@@ -418,9 +402,9 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="app-icon" aria-hidden="true">PSP</div>
+      <div class="app-icon" aria-hidden="true">خزنة</div>
       <div>
-        <h1 class="brand-title">PSP Arabic Vault</h1>
+        <h1 class="brand-title">خزنة PSP العربية</h1>
         <p class="brand-sub">أرشيف الألعاب المعربة</p>
       </div>
     </div>
@@ -451,7 +435,7 @@
     <section id="gamesGrid" class="grid" aria-live="polite"></section>
 
     <footer class="footer">
-      PSP Arabic Vault — جميع الحقوق محفوظة © 2026
+      خزنة PSP العربية — جميع الحقوق محفوظة © 2026
     </footer>
   </main>
 
@@ -501,12 +485,12 @@
         titleEn: "Assassin's Creed: Bloodlines",
         category: "action",
         categoryAr: "أكشن ومغامرات",
-        translator: "غير محدد حالياً",
-        version: "PSP / PPSSPP",
+        translator: "فريق مجد للتعريب",
+        platform: "PSP / PPSSPP",
         galleryCount: 7,
         youtubeId: "",
         desc: "تعريب للقوائم والحوارات والمهام الرئيسية مع الحفاظ على تجربة اللعب الأصلية.",
-        notes: "مناسبة للتشغيل على المحاكي مع مراجعة نصوص المهمات.",
+        notes: "مناسبة للتشغيل على جهاز PSP ومحاكي PPSSPP مع مراجعة نصوص المهمات.",
         downloads: [
           {
             label: "تحميل MediaFire (ZIP)",
@@ -520,12 +504,12 @@
         titleEn: "God of War: Chains of Olympus",
         category: "action",
         categoryAr: "أكشن ومغامرات",
-        translator: "غير محدد حالياً",
-        version: "PSP / PPSSPP",
+        translator: "فريق مجد للتعريب",
+        platform: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "",
         desc: "نسخة معربة للقوائم والحوارات والمشاهد القصصية.",
-        notes: "تغطي القوائم والقدرات والحوارات الرئيسية.",
+        notes: "تغطي القوائم والقدرات والحوارات الرئيسية على PSP وPPSSPP.",
         downloads: [
           {
             label: "تحميل MediaFire (ZIP)",
@@ -539,12 +523,12 @@
         titleEn: "God of War: Ghost of Sparta",
         category: "action",
         categoryAr: "أكشن ومغامرات",
-        translator: "غير محدد حالياً",
-        version: "PSP / PPSSPP",
+        translator: "فريق مجد للتعريب",
+        platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "",
         desc: "تعريب للنصوص والقوائم والحوارات وتطويرات الأسلحة.",
-        notes: "تشمل نصوص القوائم والمشاهد داخل القصة.",
+        notes: "تشمل نصوص القوائم والمشاهد داخل القصة مع أداء مستقر.",
         downloads: [
           {
             label: "تحميل MediaFire (ZIP)",
@@ -558,12 +542,12 @@
         titleEn: "Dante's Inferno",
         category: "action",
         categoryAr: "أكشن ومغامرات",
-        translator: "غير محدد حالياً",
-        version: "PSP / PPSSPP",
+        translator: "فريق مجد للتعريب",
+        platform: "PSP / PPSSPP",
         galleryCount: 8,
         youtubeId: "",
         desc: "تعريب كامل للحوارات والقوائم والمشاهد السينمائية مع مراجعة دقيقة للنصوص.",
-        notes: "نسخة أوروبية معرّبة مع عناية بصياغة الحوارات.",
+        notes: "نسخة أوروبية معرّبة مع عناية بصياغة الحوارات والعناوين.",
         downloads: [
           {
             label: "تحميل MediaFire (ZIP)",
@@ -577,12 +561,12 @@
         titleEn: "Dragon Ball Z: Shin Budokai",
         category: "fighting",
         categoryAr: "قتال وتصفيات",
-        translator: "غير محدد حالياً",
-        version: "PSP / PPSSPP",
+        translator: "فريق مجد للتعريب",
+        platform: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "",
         desc: "نسخة معرّبة للقوائم والحوارات والمشاهد مع أطوار قتال متكاملة.",
-        notes: "تشمل قوائم القتال والأطوار والحوارات.",
+        notes: "تشمل قوائم القتال والأطوار والحوارات لنسخة Another Road.",
         downloads: [
           {
             label: "تحميل MediaFire (ZIP)",
@@ -596,12 +580,12 @@
         titleEn: "Ghost Rider",
         category: "action",
         categoryAr: "أكشن ومغامرات",
-        translator: "غير محدد حالياً",
-        version: "PSP / PPSSPP",
+        translator: "فريق مجد للتعريب",
+        platform: "PSP / PPSSPP",
         galleryCount: 4,
         youtubeId: "",
         desc: "تعريب للقوائم والنصوص الأساسية وأهداف المراحل.",
-        notes: "مراجعة للنصوص الأساسية أثناء اللعب.",
+        notes: "نسخة أوروبية معرّبة مع مراجعة للنصوص الأساسية أثناء اللعب.",
         downloads: [
           {
             label: "تحميل MediaFire (ZIP)",
@@ -616,7 +600,7 @@
         category: "shooter",
         categoryAr: "تصويب",
         translator: "Younes",
-        version: "PSP / PPSSPP",
+        platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "VyHkIrXD46A",
         desc: "تعريب للقوائم والحوارات والمشاهد في عالم الغرب المفتوح.",
@@ -635,11 +619,11 @@
         category: "shooter",
         categoryAr: "تصويب",
         translator: "Majd",
-        version: "PSP / PPSSPP",
+        platform: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "",
         desc: "تعريب للقوائم والحوارات والتعليمات داخل المراحل.",
-        notes: "توضيح التعليمات والمهام في المراحل المختلفة.",
+        notes: "نسخة غير مقصوصة معرّبة مع توضيح التعليمات والمهام.",
         downloads: [
           {
             label: "تحميل MediaFire (ZIP)",
@@ -653,8 +637,8 @@
         titleEn: "Medal of Honor: Heroes 2",
         category: "shooter",
         categoryAr: "تصويب",
-        translator: "غير محدد حالياً",
-        version: "PSP / PPSSPP",
+        translator: "فريق مجد للتعريب",
+        platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "",
         desc: "تعريب للقوائم وأهداف المهام العسكرية وتفاصيل الإحاطات.",
@@ -672,12 +656,12 @@
         titleEn: "Kurohyou: Ryu ga Gotoku Shinshou",
         category: "fighting",
         categoryAr: "قتال وتصفيات",
-        translator: "غير محدد حالياً",
-        version: "PSP / PPSSPP",
+        translator: "فريق مجد للتعريب",
+        platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "IR_YGDYPmuQ",
         desc: "تعريب للقوائم والحوارات والمشاهد الجانبية وأساليب القتال.",
-        notes: "مرفق فيديو تجربة مباشر للعبة.",
+        notes: "مرفق فيديو تجربة مباشر للعبة مع تعريب كامل للقوائم والحوارات.",
         downloads: [
           {
             label: "تحميل MediaFire (ZIP)",
@@ -745,7 +729,7 @@
         if (!matchesCat) return false;
         if (!q) return true;
         const hay = normalizeArabic(
-          `${game.titleAr} ${game.titleEn} ${game.slug} ${game.categoryAr} ${game.translator} ${sanitizeDesc(game.desc)} ${game.notes || ""}`
+          `${game.titleAr} ${game.titleEn} ${game.slug} ${game.categoryAr} ${game.translator} ${game.platform} ${sanitizeDesc(game.desc)} ${game.notes || ""}`
         );
         return hay.includes(q);
       });
@@ -778,7 +762,8 @@
           <div class="card-body">
             <h2 class="card-title">${game.titleAr}</h2>
             <p class="card-sub">${game.titleEn}</p>
-            <p class="translator-line">المعرّب: ${game.translator}</p>
+            <p class="meta-line">المعرّب: ${game.translator}</p>
+            <p class="meta-line">المنصة: ${game.platform}</p>
             <div class="meta-row">
               <span class="badge">${game.categoryAr}</span>
               <span class="badge">${game.galleryCount} صور</span>
@@ -805,7 +790,7 @@
       modalMeta.innerHTML = `
         <span class="badge">${game.titleEn}</span>
         <span class="badge">${game.categoryAr}</span>
-        <span class="badge">${game.version}</span>
+        <span class="badge">المنصة: ${game.platform}</span>
         <span class="badge">المعرّب: ${game.translator}</span>
       `;
       modalInfo.innerHTML = `
@@ -824,8 +809,6 @@
           a.textContent = dl.label || "تحميل";
           modalDownloads.appendChild(a);
         }
-      } else {
-        modalDownloads.innerHTML = `<span class="dl-disabled">روابط التحميل لم تُضف بعد</span>`;
       }
 
       modalGallery.innerHTML = "";
