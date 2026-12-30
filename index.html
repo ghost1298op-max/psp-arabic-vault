@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PSP Arabic Vault — أرشيف ألعاب PSP المعربة</title>
-  <meta name="description" content="مكتبة ألعاب PSP المعربة مع أغلفة، صور من داخل التجربة، ومقاطع فيديو." />
+  <meta name="description" content="مكتبة ألعاب PSP المعربة مع أغلفة كاملة، صور من داخل التجربة، تفاصيل التعريب، ومقاطع فيديو." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f8cff'/%3E%3Cstop offset='100%25' stop-color='%2300d4aa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c101a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ccircle cx='22' cy='32' r='8' fill='none' stroke='%23e8eefc' stroke-width='3'/%3E%3Cpath d='M39 23h6v6h6v6h-6v6h-6v-6h-6v-6h6z' fill='%2300d4aa'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -12,12 +12,12 @@
       --panel: #131a2b;
       --panel-2: #192238;
       --text: #eef3ff;
-      --muted: #9fb0d4;
+      --muted: #a4b5d6;
       --accent: #4f8cff;
       --accent-2: #00d4aa;
-      --border: rgba(255, 255, 255, 0.09);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-      --radius: 16px;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; }
@@ -28,7 +28,12 @@
       background: radial-gradient(circle at top right, rgba(79, 140, 255, 0.14), transparent 45%), var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.65;
+      line-height: 1.6;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
     }
 
     .topbar {
@@ -38,9 +43,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: rgba(11, 15, 25, 0.88);
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(11, 15, 25, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -48,26 +53,26 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
     .app-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #09101d;
       font-weight: 800;
+      font-size: 0.85rem;
       flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(79, 140, 255, 0.28);
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -76,14 +81,14 @@
 
     .brand-sub {
       margin: 0;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
     .icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
@@ -91,25 +96,17 @@
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.2s, border-color 0.2s, transform 0.15s;
     }
-
-    .icon-btn:hover {
-      background: var(--panel-2);
-      border-color: rgba(79, 140, 255, 0.45);
-    }
-
-    .icon-btn:active { transform: scale(0.96); }
 
     .hamburger {
-      width: 20px;
+      width: 18px;
       display: grid;
       gap: 4px;
     }
 
     .hamburger span {
       display: block;
-      height: 2.2px;
+      height: 2px;
       border-radius: 999px;
       background: currentColor;
     }
@@ -117,39 +114,38 @@
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 14px 12px 32px;
     }
 
     .search-box {
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .search-input {
       width: 100%;
-      padding: 14px 46px 14px 16px;
-      border-radius: 14px;
+      padding: 11px 40px 11px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
-      font-size: 0.98rem;
+      font-size: 0.92rem;
       outline: none;
     }
 
     .search-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18);
     }
 
     .search-clear {
       position: absolute;
-      left: 10px;
+      left: 8px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: 1rem;
       cursor: pointer;
       padding: 4px 8px;
     }
@@ -159,16 +155,24 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 14px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.84rem;
     }
 
+    /* تصغير القوائم والشبكة لتوضيح كل شيء مع الحفاظ على كامل الغلاف */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px;
+      }
     }
 
     .card {
@@ -180,50 +184,70 @@
       flex-direction: column;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.18s, border-color 0.18s;
     }
 
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: rgba(79, 140, 255, 0.5);
     }
 
     .cover-wrap {
-      aspect-ratio: 3 / 4;
-      background: var(--panel-2);
-      overflow: hidden;
+      background: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
     }
 
     .cover-wrap img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-height: 290px;
+      object-fit: contain;
+      border-radius: 9px;
       display: block;
     }
 
     .card-body {
-      padding: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 5px;
       flex: 1;
     }
 
     .card-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
 
     .card-sub {
       margin: 0;
-      font-size: 0.82rem;
+      font-size: 0.72rem;
       color: var(--accent-2);
     }
 
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(79, 140, 255, 0.14);
+      color: #cfe0ff;
+      border: 1px solid rgba(79, 140, 255, 0.25);
+    }
+
     .card-desc {
-      margin: 0;
-      font-size: 0.88rem;
+      margin: 2px 0 0;
+      font-size: 0.76rem;
       color: var(--muted);
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -231,13 +255,12 @@
       overflow: hidden;
     }
 
-    /* Drawer Menu */
+    /* Drawer */
     .backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.65);
     }
 
     .drawer {
@@ -245,15 +268,14 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(310px, 86vw);
+      width: min(290px, 84vw);
       z-index: 70;
       background: var(--panel);
       border-left: 1px solid var(--border);
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: var(--shadow);
+      gap: 10px;
     }
 
     .drawer-head {
@@ -267,17 +289,13 @@
     .drawer-btn {
       width: 100%;
       text-align: right;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       cursor: pointer;
-    }
-
-    .drawer-btn:hover {
-      border-color: var(--accent);
     }
 
     /* Modal */
@@ -287,68 +305,83 @@
       z-index: 80;
       display: grid;
       place-items: center;
-      padding: 14px;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(5px);
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.8);
+      overscroll-behavior: contain;
     }
 
     .modal-card {
       width: min(820px, 100%);
-      max-height: 90vh;
+      max-height: 88vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
     }
 
     .modal-top {
+      position: sticky;
+      top: -16px;
+      z-index: 5;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      padding: 8px 0 12px;
+      margin-bottom: 10px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
     }
 
     .modal-title {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .modal-desc {
-      margin: 0 0 18px;
+      margin: 0 0 14px;
       color: var(--text);
       background: var(--panel-2);
-      padding: 14px;
+      padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
+      font-size: 0.9rem;
     }
 
     .section-heading {
-      margin: 18px 0 10px;
-      font-size: 1rem;
+      margin: 14px 0 8px;
+      font-size: 0.94rem;
       color: var(--accent-2);
     }
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
     }
 
     .gallery-grid img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       cursor: pointer;
       background: var(--panel-2);
     }
 
     .video-frame {
-      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 12px;
@@ -369,14 +402,28 @@
       z-index: 100;
       display: grid;
       place-items: center;
-      padding: 16px;
-      background: rgba(0, 0, 0, 0.92);
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.93);
     }
 
     .lightbox img {
       max-width: 100%;
       max-height: 86vh;
-      border-radius: 12px;
+      border-radius: 10px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer a {
+      color: var(--accent-2);
+      text-decoration: none;
     }
 
     [hidden] { display: none !important; }
@@ -404,7 +451,7 @@
         id="searchInput"
         class="search-input"
         type="search"
-        placeholder="ابحث عن لعبة (مثال: اله الحرب، شبح اسبارطه، ياكوزا، دانتي)..."
+        placeholder="ابحث عن لعبة (مثال: اله الحرب، سلاسل اوليمبس، شبح اسبارطه، ياكوزا)..."
         autocomplete="off"
       />
       <button id="clearSearchBtn" type="button" class="search-clear" aria-label="مسح البحث" hidden>✕</button>
@@ -412,31 +459,38 @@
 
     <div class="stats-bar">
       <span id="resultsCount">جاري التحميل...</span>
+      <span id="activeFilterLabel">التصنيف: الكل</span>
     </div>
 
     <section id="gamesGrid" class="grid" aria-live="polite"></section>
+
+    <footer class="footer">
+      <div>PSP Arabic Vault — جميع الحقوق محفوظة © 2026</div>
+      <div>
+        المستودع: <a href="https://github.com/ghost1298op-max/psp-arabic-vault" target="_blank" rel="noopener">ghost1298op-max/psp-arabic-vault</a>
+      </div>
+    </footer>
   </main>
 
-  <!-- القائمة الجانبية -->
   <div id="drawerBackdrop" class="backdrop" hidden></div>
   <aside id="drawer" class="drawer" hidden aria-label="القائمة الجانبية">
     <div class="drawer-head">
       <strong>التصنيفات</strong>
       <button id="closeDrawerBtn" type="button" class="icon-btn" aria-label="إغلاق القائمة">✕</button>
     </div>
-    <button type="button" class="drawer-btn" data-filter="all">جميع الألعاب</button>
-    <button type="button" class="drawer-btn" data-filter="action">أكشن ومغامرات</button>
-    <button type="button" class="drawer-btn" data-filter="fighting">قتال وتصفيات</button>
-    <button type="button" class="drawer-btn" data-filter="shooter">تصويب</button>
+    <button type="button" class="drawer-btn" data-filter="all" data-label="الكل">جميع الألعاب</button>
+    <button type="button" class="drawer-btn" data-filter="action" data-label="أكشن ومغامرات">أكشن ومغامرات</button>
+    <button type="button" class="drawer-btn" data-filter="fighting" data-label="قتال وتصفيات">قتال وتصفيات</button>
+    <button type="button" class="drawer-btn" data-filter="shooter" data-label="تصويب">تصويب</button>
   </aside>
 
-  <!-- نافذة تفاصيل اللعبة -->
   <div id="gameModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-top">
         <h2 id="modalTitle" class="modal-title"></h2>
         <button id="closeModalBtn" type="button" class="icon-btn" aria-label="إغلاق">✕</button>
       </div>
+      <div id="modalMeta" class="modal-meta"></div>
       <p id="modalDesc" class="modal-desc"></p>
 
       <h3 class="section-heading">صور من داخل التجربة</h3>
@@ -449,7 +503,6 @@
     </div>
   </div>
 
-  <!-- عرض الصورة بالحجم الكامل -->
   <div id="lightbox" class="lightbox" hidden>
     <img id="lightboxImg" alt="معاينة الصورة" />
   </div>
@@ -461,33 +514,41 @@
         titleAr: "أساسنز كريد: بلودلاينز",
         titleEn: "Assassin's Creed: Bloodlines",
         category: "action",
+        categoryAr: "أكشن ومغامرات",
+        version: "PSP / PPSSPP",
         galleryCount: 7,
         youtubeId: "",
-        desc: "تعريب للقوائم والحوارات والمهام الرئيسية مع الحفاظ على تجربة اللعب الأصلية."
+        desc: "تعريب للقوائم والحوارات والمهام الرئيسية مع الحفاظ على تجربة اللعب الأصلية ومعلومات المهمات."
       },
       {
         slug: "chains-of-olympus",
-        titleAr: "إله الحرب: قيود الأولمب",
+        titleAr: "إله الحرب: سلاسل أوليمبس",
         titleEn: "God of War: Chains of Olympus",
         category: "action",
+        categoryAr: "أكشن ومغامرات",
+        version: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "",
-        desc: "نسخة معربة للقوائم والحوارات والمشاهد القصصية."
+        desc: "نسخة معربة للقوائم والحوارات والمشاهد القصصية مع مراجعة النصوص العربية في القوائم والقدرات."
       },
       {
         slug: "ghost-of-sparta",
         titleAr: "إله الحرب: شبح إسبرطة",
         titleEn: "God of War: Ghost of Sparta",
         category: "action",
+        categoryAr: "أكشن ومغامرات",
+        version: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "",
-        desc: "تعريب للنصوص والقوائم والحوارات مع تجربة لعب سلسة."
+        desc: "تعريب للنصوص والقوائم والحوارات وتطويرات الأسلحة مع تجربة لعب سلسة."
       },
       {
         slug: "dantes-inferno",
         titleAr: "جحيم دانتي",
         titleEn: "Dante's Inferno",
         category: "action",
+        categoryAr: "أكشن ومغامرات",
+        version: "PSP / PPSSPP",
         galleryCount: 8,
         youtubeId: "",
         desc: "تعريب كامل للحوارات والقوائم والمشاهد السينمائية مع مراجعة دقيقة للنصوص."
@@ -497,54 +558,66 @@
         titleAr: "دراغون بول شين بودوكاي",
         titleEn: "Dragon Ball Z: Shin Budokai",
         category: "fighting",
+        categoryAr: "قتال وتصفيات",
+        version: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "",
-        desc: "نسخة معرّبة للقوائم والحوارات والمشاهد مع أطوار قتال متكاملة."
+        desc: "نسخة معرّبة للقوائم والحوارات والمشاهد مع أطوار قتال وتخصيص تحكم متكاملة."
       },
       {
         slug: "ghost-rider",
         titleAr: "غوست رايدر",
         titleEn: "Ghost Rider",
         category: "action",
+        categoryAr: "أكشن ومغامرات",
+        version: "PSP / PPSSPP",
         galleryCount: 4,
         youtubeId: "",
-        desc: "تعريب للقوائم والنصوص الأساسية في المراحل."
+        desc: "تعريب للقوائم والنصوص الأساسية وأهداف المراحل داخل القصة."
       },
       {
         slug: "gun",
         titleAr: "غان شووداون",
         titleEn: "GUN: Showdown",
         category: "shooter",
+        categoryAr: "تصويب",
+        version: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "VyHkIrXD46A",
-        desc: "تعريب للقوائم والحوارات والمشاهد في عالم الغرب المفتوح."
+        desc: "تعريب للقوائم والحوارات والمشاهد في عالم الغرب المفتوح مع مهام الصيد والتنقل."
       },
       {
         slug: "manhunt-2",
         titleAr: "مانهانت 2",
         titleEn: "Manhunt 2",
         category: "shooter",
+        categoryAr: "تصويب",
+        version: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "",
-        desc: "تعريب للقوائم والحوارات والتعليمات داخل المراحل."
+        desc: "تعريب للقوائم والحوارات والتعليمات داخل المراحل مع الحفاظ على سياق القصة."
       },
       {
         slug: "medal-of-honor-heroes-2",
         titleAr: "ميدال أوف أونر: هيروز 2",
         titleEn: "Medal of Honor: Heroes 2",
         category: "shooter",
+        categoryAr: "تصويب",
+        version: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "",
-        desc: "تعريب للقوائم وأهداف المهام العسكرية."
+        desc: "تعريب للقوائم وأهداف المهام العسكرية وتفاصيل الإحاطات قبل كل مرحلة."
       },
       {
         slug: "yakuza-kurohyou",
         titleAr: "ياكوزا كورو هيو",
         titleEn: "Kurohyou: Ryu ga Gotoku Shinshou",
         category: "fighting",
+        categoryAr: "قتال وتصفيات",
+        version: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "IR_YGDYPmuQ",
-        desc: "تعريب للقوائم والحوارات والمشاهد الجانبية."
+        desc: "تعريب للقوائم والحوارات والمشاهد الجانبية وأساليب القتال في شوارع كاموروتشو."
       }
     ];
 
@@ -571,13 +644,11 @@
         .trim();
     }
 
-    const state = {
-      query: "",
-      category: "all"
-    };
+    const state = { query: "", category: "all", categoryLabel: "الكل" };
 
     const gamesGrid = document.getElementById("gamesGrid");
     const resultsCount = document.getElementById("resultsCount");
+    const activeFilterLabel = document.getElementById("activeFilterLabel");
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
     const menuBtn = document.getElementById("menuBtn");
@@ -587,12 +658,18 @@
     const gameModal = document.getElementById("gameModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
     const modalDesc = document.getElementById("modalDesc");
     const modalGallery = document.getElementById("modalGallery");
     const videoSection = document.getElementById("videoSection");
     const videoMount = document.getElementById("videoMount");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
+
+    function syncBodyScrollLock() {
+      const locked = !gameModal.hidden || !drawer.hidden || !lightbox.hidden;
+      document.body.classList.toggle("modal-open", locked);
+    }
 
     function getFilteredGames() {
       const q = normalizeArabic(state.query);
@@ -601,7 +678,7 @@
         if (!matchesCat) return false;
         if (!q) return true;
         const hay = normalizeArabic(
-          `${game.titleAr} ${game.titleEn} ${game.slug} ${sanitizeDesc(game.desc)}`
+          `${game.titleAr} ${game.titleEn} ${game.slug} ${game.categoryAr} ${sanitizeDesc(game.desc)}`
         );
         return hay.includes(q);
       });
@@ -610,10 +687,11 @@
     function renderGrid() {
       const list = getFilteredGames();
       resultsCount.textContent = `عدد الألعاب: ${list.length}`;
+      activeFilterLabel.textContent = `التصنيف: ${state.categoryLabel}`;
       gamesGrid.innerHTML = "";
 
       if (!list.length) {
-        gamesGrid.innerHTML = `<p style="color:var(--muted)">لا توجد نتائج مطابقة لبحثك.</p>`;
+        gamesGrid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1">لا توجد نتائج مطابقة لبحثك.</p>`;
         return;
       }
 
@@ -632,6 +710,11 @@
           <div class="card-body">
             <h2 class="card-title">${game.titleAr}</h2>
             <p class="card-sub">${game.titleEn}</p>
+            <div class="meta-row">
+              <span class="badge">${game.categoryAr}</span>
+              <span class="badge">${game.galleryCount} صور</span>
+              ${game.youtubeId ? `<span class="badge">فيديو</span>` : ""}
+            </div>
             <p class="card-desc">${cleanDesc}</p>
           </div>
         `;
@@ -650,6 +733,11 @@
 
     function openModal(game) {
       modalTitle.textContent = game.titleAr;
+      modalMeta.innerHTML = `
+        <span class="badge">${game.titleEn}</span>
+        <span class="badge">${game.categoryAr}</span>
+        <span class="badge">${game.version}</span>
+      `;
       modalDesc.textContent = sanitizeDesc(game.desc);
       modalGallery.innerHTML = "";
 
@@ -661,6 +749,7 @@
         img.addEventListener("click", () => {
           lightboxImg.src = img.src;
           lightbox.hidden = false;
+          syncBodyScrollLock();
         });
         modalGallery.appendChild(img);
       }
@@ -681,17 +770,21 @@
       }
 
       gameModal.hidden = false;
+      gameModal.querySelector(".modal-card").scrollTop = 0;
+      syncBodyScrollLock();
     }
 
     function closeModal() {
       gameModal.hidden = true;
       videoMount.innerHTML = "";
+      syncBodyScrollLock();
     }
 
     function setDrawer(open) {
       drawer.hidden = !open;
       drawerBackdrop.hidden = !open;
       menuBtn.setAttribute("aria-expanded", String(open));
+      syncBodyScrollLock();
     }
 
     searchInput.addEventListener("input", (e) => {
@@ -715,6 +808,7 @@
     drawer.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.category = btn.dataset.filter;
+        state.categoryLabel = btn.dataset.label || "الكل";
         setDrawer(false);
         renderGrid();
       });
@@ -728,6 +822,7 @@
     lightbox.addEventListener("click", () => {
       lightbox.hidden = true;
       lightboxImg.src = "";
+      syncBodyScrollLock();
     });
 
     document.addEventListener("keydown", (e) => {
@@ -735,6 +830,7 @@
         if (!lightbox.hidden) {
           lightbox.hidden = true;
           lightboxImg.src = "";
+          syncBodyScrollLock();
         } else if (!gameModal.hidden) {
           closeModal();
         } else if (!drawer.hidden) {
