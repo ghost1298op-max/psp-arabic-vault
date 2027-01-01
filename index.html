@@ -7,8 +7,30 @@
   <meta name="description" content="خزنة PSP العربية لأرشيف ألعاب PSP المعربة مع أغلفة، صور من داخل التجربة، أسماء المعرّبين، روابط التحميل، ومقاطع فيديو." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ghost1298op-max.github.io/psp-arabic-vault/" />
+
+  <!-- أيقونة الموقع ووسوم المشاركة والبحث -->
   <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="shortcut icon" type="image/png" href="assets/logo.png" />
   <link rel="apple-touch-icon" href="assets/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="خزنة PSP العربية" />
+  <meta property="og:title" content="خزنة PSP العربية — أرشيف الألعاب المعربة" />
+  <meta property="og:description" content="أرشيف ألعاب PSP المعربة والبورتات مع أغلفة، صور من داخل التجربة، روابط التحميل، ومقاطع فيديو." />
+  <meta property="og:image" content="https://ghost1298op-max.github.io/psp-arabic-vault/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ghost1298op-max.github.io/psp-arabic-vault/assets/logo.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "خزنة PSP العربية",
+      "alternateName": "PSP Arabic Vault",
+      "url": "https://ghost1298op-max.github.io/psp-arabic-vault/",
+      "image": "https://ghost1298op-max.github.io/psp-arabic-vault/assets/logo.png"
+    }
+  </script>
+
   <style>
     /* متغيرات الألوان: الوضع المظلم الافتراضي والوضع الفاتح */
     :root,
@@ -28,7 +50,7 @@
       --badge-text: #d6f1ff;
       --badge-border: rgba(56, 189, 248, 0.25);
       --format-bg: rgba(15, 23, 42, 0.88);
-      --cover-bg: #0d1322;
+      --cover-bg: #090d16;
       --radius: 14px;
     }
 
@@ -48,7 +70,7 @@
       --badge-text: #0369a1;
       --badge-border: rgba(2, 132, 199, 0.24);
       --format-bg: rgba(15, 23, 42, 0.84);
-      --cover-bg: #dce5f2;
+      --cover-bg: #e2e8f0;
       --radius: 14px;
     }
 
@@ -179,8 +201,9 @@
     }
     .card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-    .cover-wrap { position: relative; width: 100%; aspect-ratio: 2 / 3; background: var(--cover-bg); overflow: hidden; }
-    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    /* عرض الغلاف كاملاً بدون قص في البطاقة */
+    .cover-wrap { position: relative; width: 100%; aspect-ratio: 2 / 3; background: var(--cover-bg); overflow: hidden; display: grid; place-items: center; }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .cover-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); }
 
     /* شارات الغلاف: جديد في اليمين، وصيغة الملف في اليسار */
@@ -453,7 +476,7 @@
         categoryAr: "ألعاب الهومبرو",
         format: "PORT",
         badge: "جديد",
-        translator: "بورت Rust",
+        translator: "",
         team: "PSP Homebrew",
         platform: "PSP / PPSSPP",
         galleryCount: 7,
@@ -759,6 +782,7 @@
     }
 
     function formatCreditLine(game) {
+      if (game.category === "homebrew") return game.team || "PSP Homebrew";
       const parts = [];
       if (game.translator) parts.push(`المعرّب: ${game.translator}`);
       if (game.team && game.team !== game.translator) parts.push(`الفريق: ${game.team}`);
@@ -846,8 +870,12 @@
         `<span class="badge">المنصة: ${game.platform}</span>`
       ];
       if (game.badge) meta.push(`<span class="badge">${game.badge}</span>`);
-      if (game.translator) meta.push(`<span class="badge">المعرّب: ${game.translator}</span>`);
-      if (game.team && game.team !== game.translator) meta.push(`<span class="badge">الفريق: ${game.team}</span>`);
+      if (game.category !== "homebrew") {
+        if (game.translator) meta.push(`<span class="badge">المعرّب: ${game.translator}</span>`);
+        if (game.team && game.team !== game.translator) meta.push(`<span class="badge">الفريق: ${game.team}</span>`);
+      } else if (game.team) {
+        meta.push(`<span class="badge">${game.team}</span>`);
+      }
       modalMeta.innerHTML = meta.join("");
 
       modalInfo.innerHTML = `<p>${game.desc}</p>${game.notes ? `<p style="color:var(--muted)">${game.notes}</p>` : ""}`;
