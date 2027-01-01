@@ -1025,35 +1025,21 @@
     ];
 
     const IMG_EXTS = ["jpg", "jpeg", "png", "webp"];
-    const RAW_FALLBACK_SLUGS = new Set(["final-fantasy-3", "the-warriors"]);
-    const RAW_BASE = "https://raw.githubusercontent.com/ghost1298op-max/psp-arabic-vault/main";
 
-    function buildCandidateUrls(slug, fileBase) {
-      const urls = [];
-      for (const ext of IMG_EXTS) {
-        urls.push(`assets/games/${slug}/${fileBase}.${ext}`);
-      }
-      if (RAW_FALLBACK_SLUGS.has(slug)) {
-        for (const ext of IMG_EXTS) {
-          urls.push(`${RAW_BASE}/assets/games/${slug}/${fileBase}.${ext}`);
-        }
-      }
-      return urls;
-    }
-
-    function loadWithFallback(imgEl, slug, fileBase, onExhausted) {
-      const candidates = buildCandidateUrls(slug, fileBase);
+    function loadWithFallback(imgEl, basePath, onExhausted) {
       let idx = 0;
 
       const tryNext = () => {
-        if (idx >= candidates.length) {
+        if (idx >= IMG_EXTS.length) {
+          imgEl.onerror = null;
           if (typeof onExhausted === "function") onExhausted();
           return;
         }
-        imgEl.src = candidates[idx++];
+        const ext = IMG_EXTS[idx++];
+        imgEl.src = `${basePath}.${ext}`;
       };
 
-      imgEl.addEventListener("error", tryNext);
+      imgEl.onerror = tryNext;
       tryNext();
     }
 
@@ -1211,7 +1197,7 @@
 
         const img = card.querySelector("img");
         const fallback = card.querySelector(".cover-fallback");
-        loadWithFallback(img, game.slug, "cover", () => {
+        loadWithFallback(img, `assets/games/${game.slug}/cover`, () => {
           img.hidden = true;
           fallback.hidden = false;
         });
@@ -1273,7 +1259,7 @@
         const img = document.createElement("img");
         img.alt = `صورة ${i} من ${game.titleAr}`;
         img.loading = "lazy";
-        loadWithFallback(img, game.slug, String(i), () => img.remove());
+        loadWithFallback(img, `assets/games/${game.slug}/${i}`, () => img.remove());
         img.addEventListener("click", () => {
           lightboxImg.src = img.src;
           lightbox.hidden = false;
