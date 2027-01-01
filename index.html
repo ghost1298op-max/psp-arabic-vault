@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="apple-touch-icon" href="assets/logo.png" />
   <style>
+    /* متغيرات الألوان: الوضع المظلم الافتراضي والوضع الفاتح */
     :root,
     :root[data-theme="dark"] {
       --bg: #0b0f19;
@@ -26,6 +27,7 @@
       --badge-bg: rgba(56, 189, 248, 0.14);
       --badge-text: #d6f1ff;
       --badge-border: rgba(56, 189, 248, 0.25);
+      --format-bg: rgba(15, 23, 42, 0.88);
       --cover-bg: #0d1322;
       --radius: 14px;
     }
@@ -45,6 +47,7 @@
       --badge-bg: rgba(2, 132, 199, 0.11);
       --badge-text: #0369a1;
       --badge-border: rgba(2, 132, 199, 0.24);
+      --format-bg: rgba(15, 23, 42, 0.84);
       --cover-bg: #dce5f2;
       --radius: 14px;
     }
@@ -63,6 +66,7 @@
 
     body.modal-open { overflow: hidden; touch-action: none; }
 
+    /* الشريط العلوي */
     .topbar {
       position: sticky;
       top: 0;
@@ -100,6 +104,7 @@
     .hamburger { width: 19px; display: grid; gap: 4px; }
     .hamburger span { display: block; height: 2.2px; border-radius: 999px; background: currentColor; }
 
+    /* الحاوية وأدوات البحث والفلترة */
     .container { max-width: 1240px; margin: 0 auto; padding: 14px 12px 36px; }
     .controls-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; }
     @media (max-width: 640px) { .controls-row { grid-template-columns: 1fr; } }
@@ -156,6 +161,7 @@
 
     .stats-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 0.84rem; }
 
+    /* شبكة بطاقات الألعاب */
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     @media (min-width: 720px) { .grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 16px; } }
 
@@ -177,6 +183,7 @@
     .cover-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .cover-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); }
 
+    /* شارات الغلاف: جديد في اليمين، وصيغة الملف في اليسار */
     .card-tag {
       position: absolute;
       top: 8px;
@@ -185,9 +192,24 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(11, 15, 25, 0.88);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    .card-format {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--format-bg);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      letter-spacing: 0.3px;
     }
 
     .card-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
@@ -207,12 +229,27 @@
       .card-desc { display: -webkit-box; margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     }
 
+    /* بطاقة قسم قيد التطوير (ألعاب الهومبرو) */
+    .dev-box {
+      grid-column: 1 / -1;
+      padding: 28px 18px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px dashed var(--accent);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .dev-box h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--accent); }
+    .dev-box p { margin: 0 auto; max-width: 520px; color: var(--muted); font-size: 0.92rem; }
+
+    /* القائمة الجانبية */
     .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.65); }
     .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(290px, 84vw); z-index: 70; background: var(--panel); border-left: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
     .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .drawer-btn { width: 100%; text-align: right; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 0.9rem; cursor: pointer; }
     .drawer-btn.active { border-color: var(--accent); background: var(--badge-bg); }
 
+    /* نافذة تفاصيل اللعبة */
     .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 12px; background: rgba(0, 0, 0, 0.82); overscroll-behavior: contain; }
     .modal-card { width: min(860px, 100%); max-height: 88vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
     .modal-top { position: sticky; top: -16px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 12px; margin-bottom: 10px; background: var(--panel); border-bottom: 1px solid var(--border); }
@@ -227,8 +264,26 @@
     .install-guide strong { color: var(--accent); display: block; margin-bottom: 6px; }
     .install-guide ol { margin: 0; padding-right: 18px; }
 
-    .downloads-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .dl-btn { display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 11px; background: linear-gradient(135deg, var(--accent), #0284c7); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    /* أزرار التحميل المحسّنة */
+    .downloads-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7 65%, #0369a1);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .dl-btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 12px 24px rgba(2, 132, 199, 0.45); }
+    .dl-btn:active { transform: translateY(0); }
+    .dl-btn::before { content: "⬇"; font-size: 0.95rem; line-height: 1; }
 
     .section-heading { margin: 14px 0 8px; font-size: 0.96rem; color: var(--accent-2); }
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
@@ -279,12 +334,14 @@
       </select>
     </div>
 
+    <!-- أزرار التصنيفات السريعة -->
     <div id="chipsBar" class="chips-bar">
       <button type="button" class="chip-btn active" data-filter="all" data-label="الكل">الكل</button>
       <button type="button" class="chip-btn" data-filter="action" data-label="أكشن ومغامرات">أكشن ومغامرات</button>
       <button type="button" class="chip-btn" data-filter="fighting" data-label="قتال وتصفيات">قتال وتصفيات</button>
       <button type="button" class="chip-btn" data-filter="shooter" data-label="تصويب">تصويب</button>
       <button type="button" class="chip-btn" data-filter="rpg" data-label="أدوار (RPG)">أدوار (RPG)</button>
+      <button type="button" class="chip-btn" data-filter="homebrew" data-label="ألعاب الهومبرو">ألعاب الهومبرو</button>
     </div>
 
     <div class="stats-bar">
@@ -299,7 +356,7 @@
         <a class="social-link" href="https://www.youtube.com/@Ghost-j9g4g" target="_blank" rel="noopener noreferrer">YouTube: @Ghost-j9g4g</a>
         <a class="social-link" href="https://www.tiktok.com/@ghost24o0" target="_blank" rel="noopener noreferrer">TikTok: @ghost24o0</a>
       </div>
-      <div>خزنة PSP العربية © 2026</div>
+      <div>خزنة PSP العربية © 2027</div>
     </footer>
   </main>
 
@@ -314,6 +371,7 @@
     <button type="button" class="drawer-btn" data-filter="fighting" data-label="قتال وتصفيات">قتال وتصفيات</button>
     <button type="button" class="drawer-btn" data-filter="shooter" data-label="تصويب">تصويب</button>
     <button type="button" class="drawer-btn" data-filter="rpg" data-label="أدوار (RPG)">أدوار (RPG)</button>
+    <button type="button" class="drawer-btn" data-filter="homebrew" data-label="ألعاب الهومبرو">ألعاب الهومبرو</button>
   </aside>
 
   <div id="gameModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -332,15 +390,23 @@
       <h3 class="section-heading">صور من داخل التجربة</h3>
       <div id="modalGallery" class="gallery-grid"></div>
 
-      <h3 class="section-heading">فيديو التجربة</h3>
-      <div id="videoSection" hidden><div id="videoMount" class="video-frame"></div></div>
-      <p id="pendingVideoMsg" class="pending-video" hidden>فيديو التجربة قيد الرفع وسيتم إضافته في التحديث القادم.</p>
+      <div id="videoBlock">
+        <h3 class="section-heading">فيديو التجربة</h3>
+        <div id="videoSection" hidden><div id="videoMount" class="video-frame"></div></div>
+        <p id="pendingVideoMsg" class="pending-video" hidden>فيديو التجربة قيد الرفع وسيتم إضافته في التحديث القادم.</p>
+      </div>
     </div>
   </div>
 
   <div id="lightbox" class="lightbox" hidden><img id="lightboxImg" alt="معاينة الصورة" /></div>
 
   <script>
+    /* بيانات الألعاب:
+       - slug: اسم مجلد الصور داخل assets/games/
+       - format: صيغة الملف (CHD أو ISO)
+       - badge: شارة مثل "جديد"
+       - hidePendingVideo: إخفاء عبارة "قيد الرفع" للألعاب التي لن يُضاف لها فيديو
+    */
     const GAMES = [
       {
         slug: "ff3-ar",
@@ -348,6 +414,7 @@
         titleEn: "Final Fantasy III",
         category: "rpg",
         categoryAr: "أدوار (RPG)",
+        format: "CHD",
         badge: "جديد",
         translator: "تعريب الحلم المتجدد",
         team: "تعريب الحلم المتجدد",
@@ -362,7 +429,7 @@
           "انقل مجلد الرسوميات (TEXTURES) إلى المسار PSP/TEXTURES/.",
           "فعّل Replace textures في PPSSPP ثم شغّل اللعبة."
         ],
-        downloads: [{ label: "تحميل MediaFire (CHD + TEXTURES)", url: "https://www.mediafire.com/file/ssglzo3cv8mpan5/Final_Fantasy_III_PSP_Arabic_With_Textures.zip/file" }]
+        downloads: [{ label: "تحميل CHD + TEXTURES", url: "https://www.mediafire.com/file/ssglzo3cv8mpan5/Final_Fantasy_III_PSP_Arabic_With_Textures.zip/file" }]
       },
       {
         slug: "warriors-ar",
@@ -370,6 +437,7 @@
         titleEn: "The Warriors",
         category: "action",
         categoryAr: "أكشن ومغامرات",
+        format: "CHD",
         badge: "جديد",
         translator: "أحمد",
         team: "فريق مجد للتعريب",
@@ -378,7 +446,7 @@
         youtubeId: "HUep--sgvNc",
         desc: "تعريب للقوائم والحوارات والمهمات في لعبة الأكشن والقتال المحاربون (CHD).",
         notes: "المعرّب: أحمد — الفريق: فريق مجد للتعريب.",
-        downloads: [{ label: "تحميل MediaFire (CHD.ZIP)", url: "https://www.mediafire.com/file/968lnkp8l7pnak5/The-Warriors-PSP-Arabic.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/968lnkp8l7pnak5/The-Warriors-PSP-Arabic.zip/file" }]
       },
       {
         slug: "legend-of-heroes-3-song-of-the-ocean",
@@ -386,14 +454,15 @@
         titleEn: "The Legend of Heroes III: Song of the Ocean (V)",
         category: "rpg",
         categoryAr: "أدوار (RPG)",
-        badge: "CHD مضغوط",
+        format: "CHD",
+        badge: "جديد",
         translator: "فريق الأسمر",
         team: "فريق الأسمر",
         platform: "PSP / PPSSPP",
         galleryCount: 4,
         youtubeId: "LqyUptGfrKY",
-        desc: "تعريب الجزء الثالث غربياً من سلسلة أسطورة الأبطال بحزمة CHD مضغوطة.",
-        downloads: [{ label: "تحميل MediaFire (CHD.ZIP)", url: "https://www.mediafire.com/file/xz1ovkhm46x9tv4/The_Legend_of_Heroes_V_-_Arabic_Edition.chd.zip/file" }]
+        desc: "تعريب الجزء الثالث غربياً من سلسلة أسطورة الأبطال بصيغة CHD.",
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/xz1ovkhm46x9tv4/The_Legend_of_Heroes_V_-_Arabic_Edition.chd.zip/file" }]
       },
       {
         slug: "assassins-creed-bloodlines",
@@ -401,13 +470,15 @@
         titleEn: "Assassin's Creed: Bloodlines",
         category: "action",
         categoryAr: "أكشن ومغامرات",
+        format: "CHD",
         translator: "يونس",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 7,
         youtubeId: "",
+        hidePendingVideo: true,
         desc: "تعريب للقوائم والحوارات والمهام الرئيسية.",
-        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/n9chjs6kbwdlivq/Assassin%2527s_Creed_Bloodlines%2528Arabic%2529.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/n9chjs6kbwdlivq/Assassin%2527s_Creed_Bloodlines%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "chains-of-olympus",
@@ -415,13 +486,14 @@
         titleEn: "God of War: Chains of Olympus",
         category: "action",
         categoryAr: "أكشن ومغامرات",
+        format: "CHD",
         translator: "أحمد وحسن",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "EuA0KsdDLIY",
         desc: "نسخة معربة للقوائم والحوارات والمشاهد القصصية.",
-        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/uruon1zv8verled/God_of_War-Chains_of_Olympus_%2528Arabic%2529.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/uruon1zv8verled/God_of_War-Chains_of_Olympus_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "ghost-of-sparta",
@@ -429,13 +501,14 @@
         titleEn: "God of War: Ghost of Sparta",
         category: "action",
         categoryAr: "أكشن ومغامرات",
+        format: "CHD",
         translator: "مصطفى",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "0HLUa9KjglE",
         desc: "تعريب للنصوص والقوائم والحوارات وتطويرات الأسلحة.",
-        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/9vs8m6xtrlkqhpj/God_of_War-Ghost_of_Sparta_%2528Arabic%2529.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/9vs8m6xtrlkqhpj/God_of_War-Ghost_of_Sparta_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "dantes-inferno",
@@ -443,13 +516,14 @@
         titleEn: "Dante's Inferno",
         category: "action",
         categoryAr: "أكشن ومغامرات",
+        format: "CHD",
         translator: "أحمد، يونس، وأمير",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 8,
         youtubeId: "S-caUHg8GqI",
         desc: "تعريب كامل للحوارات والقوائم والمشاهد السينمائية.",
-        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/1mwdx64um2buk4o/Dante%2527s_Inferno_%2528Arabic%2529.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/1mwdx64um2buk4o/Dante%2527s_Inferno_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "dragon-ball-shin-budokai",
@@ -457,13 +531,15 @@
         titleEn: "Dragon Ball Z: Shin Budokai",
         category: "fighting",
         categoryAr: "قتال وتصفيات",
+        format: "CHD",
         translator: "MX60",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "",
+        hidePendingVideo: true,
         desc: "نسخة معرّبة للقوائم والحوارات والمشاهد لنسخة Another Road.",
-        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/j0h5es7aeytsyt7/Dragon_Ball_Z_-_Shin_Budokai_-_Another_Road_%2528Arabic%2529.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/j0h5es7aeytsyt7/Dragon_Ball_Z_-_Shin_Budokai_-_Another_Road_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "ghost-rider",
@@ -471,13 +547,14 @@
         titleEn: "Ghost Rider",
         category: "action",
         categoryAr: "أكشن ومغامرات",
+        format: "CHD",
         translator: "يونس",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 4,
         youtubeId: "BTCgopODXas",
         desc: "تعريب للقوائم والنصوص الأساسية وأهداف المراحل.",
-        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/qlgkvl18jvoliul/Ghost_Rider_%2528Europe%2529_%2528Arabic%2529.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/qlgkvl18jvoliul/Ghost_Rider_%2528Europe%2529_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "gun",
@@ -485,14 +562,14 @@
         titleEn: "GUN: Showdown",
         category: "shooter",
         categoryAr: "تصويب",
-        badge: "ISO",
+        format: "ISO",
         translator: "يونس",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "VyHkIrXD46A",
         desc: "تعريب للقوائم والحوارات والمشاهد بصيغة ISO.",
-        downloads: [{ label: "تحميل MediaFire (ISO.ZIP)", url: "https://www.mediafire.com/file/gulm6h9ak7c2byt/GUN_PSP_AR_Younes_ISO.zip/file" }]
+        downloads: [{ label: "تحميل ملف ISO", url: "https://www.mediafire.com/file/gulm6h9ak7c2byt/GUN_PSP_AR_Younes_ISO.zip/file" }]
       },
       {
         slug: "manhunt-2",
@@ -500,13 +577,14 @@
         titleEn: "Manhunt 2",
         category: "shooter",
         categoryAr: "تصويب",
+        format: "CHD",
         translator: "",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "c0720ULryj8",
         desc: "تعريب للقوائم والحوارات والتعليمات داخل المراحل.",
-        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/81lbov5ivqomrcv/Manhunt-2-Uncensored_%2528Arabic%2529_%255BMajd%255D.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/81lbov5ivqomrcv/Manhunt-2-Uncensored_%2528Arabic%2529_%255BMajd%255D.zip/file" }]
       },
       {
         slug: "medal-of-honor-heroes-2",
@@ -514,13 +592,14 @@
         titleEn: "Medal of Honor: Heroes 2",
         category: "shooter",
         categoryAr: "تصويب",
+        format: "CHD",
         translator: "شهم",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "6RcyOc5Nthw",
         desc: "تعريب للقوائم وأهداف المهام العسكرية.",
-        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/8hyr5aff6sriho0/Medal_of_Honor_%2528Arabic%2529.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/8hyr5aff6sriho0/Medal_of_Honor_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "yakuza-kurohyou",
@@ -528,13 +607,14 @@
         titleEn: "Kurohyou: Ryu ga Gotoku Shinshou",
         category: "fighting",
         categoryAr: "قتال وتصفيات",
+        format: "CHD",
         translator: "يونس",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "IR_YGDYPmuQ",
         desc: "تعريب للقوائم والحوارات والمشاهد الجانبية.",
-        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/uve8wpvedaex8c0/Kurohyou_Arabic_Full.zip/file" }]
+        downloads: [{ label: "تحميل ملف CHD", url: "https://www.mediafire.com/file/uve8wpvedaex8c0/Kurohyou_Arabic_Full.zip/file" }]
       }
     ];
 
@@ -561,12 +641,14 @@
     const modalInstallGuide = document.getElementById("modalInstallGuide");
     const modalDownloads = document.getElementById("modalDownloads");
     const modalGallery = document.getElementById("modalGallery");
+    const videoBlock = document.getElementById("videoBlock");
     const videoSection = document.getElementById("videoSection");
     const videoMount = document.getElementById("videoMount");
     const pendingVideoMsg = document.getElementById("pendingVideoMsg");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
 
+    /* تجربة امتدادات الصور بالترتيب وإخفاء العنصر إذا لم توجد أي صورة */
     function loadWithFallback(imgEl, basePath, onExhausted) {
       let idx = 0;
       const tryNext = () => {
@@ -603,11 +685,12 @@
     }
 
     function getFilteredGames() {
+      if (state.category === "homebrew") return [];
       const q = state.query.trim().toLowerCase();
       const list = GAMES.filter((g) => {
         if (state.category !== "all" && g.category !== state.category) return false;
         if (!q) return true;
-        return `${g.titleAr} ${g.titleEn} ${g.slug} ${g.translator || ""} ${g.team || ""} ${g.desc}`.toLowerCase().includes(q);
+        return `${g.titleAr} ${g.titleEn} ${g.slug} ${g.format || ""} ${g.translator || ""} ${g.team || ""} ${g.desc}`.toLowerCase().includes(q);
       });
       if (state.sort === "title") return [...list].sort((a, b) => a.titleAr.localeCompare(b.titleAr, "ar"));
       if (state.sort === "gallery") return [...list].sort((a, b) => b.galleryCount - a.galleryCount);
@@ -622,10 +705,22 @@
     }
 
     function renderGrid() {
-      const list = getFilteredGames();
-      resultsCount.textContent = `عدد الألعاب: ${list.length}`;
       activeFilterLabel.textContent = `التصنيف: ${state.categoryLabel}`;
       gamesGrid.innerHTML = "";
+
+      if (state.category === "homebrew") {
+        resultsCount.textContent = "عدد الألعاب: 0";
+        gamesGrid.innerHTML = `
+          <div class="dev-box">
+            <h2>ألعاب الهومبرو — قيد التطوير</h2>
+            <p>هذا القسم مخصص لألعاب وإصدارات PSP Homebrew المنزلية، وجارٍ تجهيزه وإضافة الألعاب قريباً.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const list = getFilteredGames();
+      resultsCount.textContent = `عدد الألعاب: ${list.length}`;
 
       if (!list.length) {
         gamesGrid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1">لا توجد نتائج مطابقة.</p>`;
@@ -638,13 +733,20 @@
         card.tabIndex = 0;
 
         const dlCount = game.downloads?.length || 0;
-        const videoBadge = game.youtubeId ? `<span class="badge">فيديو</span>` : `<span class="badge badge-warn">قيد الرفع</span>`;
+        const formatLabel = game.format || "CHD";
+        let videoBadge = "";
+        if (game.youtubeId) {
+          videoBadge = `<span class="badge">فيديو</span>`;
+        } else if (!game.hidePendingVideo) {
+          videoBadge = `<span class="badge badge-warn">قيد الرفع</span>`;
+        }
 
         card.innerHTML = `
           <div class="cover-wrap">
             <img alt="${game.titleAr}" loading="lazy" />
             <div class="cover-fallback" hidden>غلاف ${game.titleAr} غير متوفر</div>
             ${game.badge ? `<span class="card-tag">${game.badge}</span>` : ""}
+            <span class="card-format">${formatLabel}</span>
           </div>
           <div class="card-body">
             <h2 class="card-title">${game.titleAr}</h2>
@@ -677,6 +779,7 @@
       const meta = [
         `<span class="badge">${game.titleEn}</span>`,
         `<span class="badge">${game.categoryAr}</span>`,
+        `<span class="badge">الصيغة: ${game.format || "CHD"}</span>`,
         `<span class="badge">المنصة: ${game.platform}</span>`
       ];
       if (game.translator) meta.push(`<span class="badge">المعرّب: ${game.translator}</span>`);
@@ -712,10 +815,17 @@
       }
 
       if (game.youtubeId) {
+        videoBlock.hidden = false;
         videoSection.hidden = false;
         pendingVideoMsg.hidden = true;
         videoMount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(game.youtubeId)}" title="فيديو ${game.titleAr}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (game.hidePendingVideo) {
+        videoBlock.hidden = true;
+        videoSection.hidden = true;
+        videoMount.innerHTML = "";
+        pendingVideoMsg.hidden = true;
       } else {
+        videoBlock.hidden = false;
         videoSection.hidden = true;
         videoMount.innerHTML = "";
         pendingVideoMsg.hidden = false;
