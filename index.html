@@ -222,9 +222,6 @@
       object-position: center;
       display: block;
     }
-    .cover-wrap img.cover-stretch {
-      object-fit: fill;
-    }
     .cover-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); }
 
     .card-tag {
@@ -313,10 +310,6 @@
       object-fit: contain;
       object-position: center;
       display: block;
-    }
-
-    .modal-cover-box img.cover-stretch {
-      object-fit: fill;
     }
 
     .modal-hero-side { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -409,6 +402,23 @@
     .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .social-link { color: var(--text); text-decoration: none; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); font-size: 0.84rem; }
     .social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ===== إصلاح تناسق الصور ===== */
+    .cover-wrap { aspect-ratio: 7 / 12; isolation: isolate; }
+    .cover-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -20px;
+      background: var(--img) center / cover no-repeat;
+      filter: blur(16px) brightness(0.75);
+    }
+    .cover-wrap img { position: relative; min-height: 0; }
+
+    .modal-cover-box { width: min(100%, 340px); max-height: none; align-self: center; flex-shrink: 0; }
+    .modal-cover-box img { width: 100%; height: auto; max-height: none; }
+
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+    .gallery-grid img { aspect-ratio: 20 / 9; height: auto; }
 
     [hidden] { display: none !important; }
   </style>
@@ -962,6 +972,7 @@
 
         const img = card.querySelector("img");
         const fallback = card.querySelector(".cover-fallback");
+        img.addEventListener("load", () => img.parentElement.style.setProperty("--img", `url("${img.getAttribute("src")}")`));
         loadWithFallback(img, `assets/games/${game.slug}/cover`, () => {
           img.hidden = true;
           fallback.hidden = false;
