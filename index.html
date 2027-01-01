@@ -192,7 +192,7 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.22);
       color: #6ee7b7;
       border: 1px solid rgba(52, 211, 153, 0.55);
       backdrop-filter: blur(6px);
@@ -241,7 +241,48 @@
     .modal-card { width: min(860px, 100%); max-height: 88vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
     .modal-top { position: sticky; top: -16px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 12px; margin-bottom: 10px; background: var(--panel); border-bottom: 1px solid var(--border); }
     .modal-title { margin: 0; font-size: 1.1rem; }
-    .modal-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+    /* ترويسة معلومات الملف: غلاف صغير بدون قص + بيانات بجانبه */
+    .modal-hero {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .modal-cover-box {
+      width: 112px;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      background: var(--cover-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .modal-cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-hero-side {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .modal-hero { grid-template-columns: 96px 1fr; gap: 10px; }
+      .modal-cover-box { width: 96px; }
+    }
+
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .info-box, .install-guide { margin: 0 0 12px; padding: 12px; border-radius: 12px; font-size: 0.88rem; }
     .info-box { background: var(--panel-2); border: 1px solid var(--border); }
@@ -367,7 +408,16 @@
         <h2 id="modalTitle" class="modal-title"></h2>
         <button id="closeModalBtn" type="button" class="icon-btn" aria-label="إغلاق">✕</button>
       </div>
-      <div id="modalMeta" class="modal-meta"></div>
+
+      <div class="modal-hero">
+        <div id="modalCoverBox" class="modal-cover-box" title="اضغط لتكبير الغلاف">
+          <img id="modalCoverImg" alt="غلاف اللعبة" />
+        </div>
+        <div class="modal-hero-side">
+          <div id="modalMeta" class="modal-meta"></div>
+        </div>
+      </div>
+
       <div id="modalInfo" class="info-box"></div>
       <div id="modalInstallGuide" class="install-guide" hidden></div>
 
@@ -646,6 +696,8 @@
     const gameModal = document.getElementById("gameModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const modalTitle = document.getElementById("modalTitle");
+    const modalCoverBox = document.getElementById("modalCoverBox");
+    const modalCoverImg = document.getElementById("modalCoverImg");
     const modalMeta = document.getElementById("modalMeta");
     const modalInfo = document.getElementById("modalInfo");
     const modalInstallGuide = document.getElementById("modalInstallGuide");
@@ -774,12 +826,26 @@
 
     function openModal(game) {
       modalTitle.textContent = game.titleAr;
+
+      modalCoverBox.hidden = false;
+      modalCoverImg.alt = `غلاف ${game.titleAr}`;
+      loadWithFallback(modalCoverImg, `assets/games/${game.slug}/cover`, () => {
+        modalCoverBox.hidden = true;
+      });
+      modalCoverBox.onclick = () => {
+        if (!modalCoverImg.src) return;
+        lightboxImg.src = modalCoverImg.src;
+        lightbox.hidden = false;
+        syncScrollLock();
+      };
+
       const meta = [
         `<span class="badge">${game.titleEn}</span>`,
         `<span class="badge">${game.categoryAr}</span>`,
         `<span class="badge">الصيغة: ${game.format || "CHD"}</span>`,
         `<span class="badge">المنصة: ${game.platform}</span>`
       ];
+      if (game.badge) meta.push(`<span class="badge">${game.badge}</span>`);
       if (game.translator) meta.push(`<span class="badge">المعرّب: ${game.translator}</span>`);
       if (game.team && game.team !== game.translator) meta.push(`<span class="badge">الفريق: ${game.team}</span>`);
       modalMeta.innerHTML = meta.join("");
