@@ -197,21 +197,20 @@
     }
     .card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-    /* عرض الغلاف متناسق مع الإطار بدون زوائد أو قص مزعج من الأعلى */
+    /* نسبة 3/4 متناسقة مع الأغلفة بدون زوائد أو قص مزعج */
     .cover-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 2 / 3;
+      aspect-ratio: 3 / 4;
       background: var(--cover-bg);
       overflow: hidden;
       padding: 0;
-      border-radius: var(--radius) var(--radius) 0 0;
     }
     .cover-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center;
       display: block;
     }
     .cover-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); }
@@ -282,7 +281,7 @@
 
     .modal-cover-box {
       width: 112px;
-      aspect-ratio: 2 / 3;
+      aspect-ratio: 3 / 4;
       border-radius: 10px;
       background: var(--cover-bg);
       border: 1px solid var(--border);
@@ -295,7 +294,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center;
       display: block;
     }
 
@@ -342,8 +341,7 @@
     .gallery-grid img {
       width: 100%;
       aspect-ratio: 16 / 10;
-      object-fit: contain;
-      padding: 4px;
+      object-fit: cover;
       background: var(--cover-bg);
       border-radius: 10px;
       border: 1px solid var(--border);
