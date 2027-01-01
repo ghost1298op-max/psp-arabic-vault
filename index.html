@@ -301,19 +301,15 @@
       aspect-ratio: 2 / 3;
       background: var(--cover-bg);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
+      padding: 0;
     }
 
     .cover-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      object-position: center;
+      object-fit: cover;
+      object-position: center top;
       display: block;
-      border-radius: 8px;
     }
 
     .cover-fallback {
@@ -332,9 +328,9 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(11, 15, 25, 0.88);
       color: #34d399;
@@ -564,7 +560,7 @@
     .gallery-grid img {
       width: 100%;
       aspect-ratio: 16 / 10;
-      object-fit: contain;
+      object-fit: cover;
       background: var(--cover-bg);
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -749,7 +745,7 @@
         titleEn: "Final Fantasy III",
         category: "rpg",
         categoryAr: "أدوار (RPG)",
-        badge: "حزمة رسوميات",
+        badge: "جديد",
         translator: "تعريب الحلم المتجدد",
         publisher: "تعريب الحلم المتجدد",
         team: "تعريب الحلم المتجدد",
@@ -1032,14 +1028,24 @@
 
     function loadWithFallback(imgEl, basePath, onExhausted) {
       let idx = 0;
+      let retriedCache = false;
+
       const tryNext = () => {
         if (idx >= IMG_EXTS.length) {
+          if (!retriedCache) {
+            retriedCache = true;
+            idx = 0;
+            const ext = IMG_EXTS[idx++];
+            imgEl.src = `${basePath}.${ext}?v=${Date.now()}`;
+            return;
+          }
           if (typeof onExhausted === "function") onExhausted();
           return;
         }
         const ext = IMG_EXTS[idx++];
         imgEl.src = `${basePath}.${ext}`;
       };
+
       imgEl.addEventListener("error", tryNext);
       tryNext();
     }
@@ -1260,7 +1266,7 @@
         const img = document.createElement("img");
         img.alt = `صورة ${i} من ${game.titleAr}`;
         img.loading = "lazy";
-        loadWithFallback(img, `assets/games/${game.slug}/${i}`, () => img.remove());
+        loadWithFallback(img, `assets/games/${game.slug}/${i}`);
         img.addEventListener("click", () => {
           lightboxImg.src = img.src;
           lightbox.hidden = false;
