@@ -229,19 +229,6 @@
       .card-desc { display: -webkit-box; margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     }
 
-    /* بطاقة قسم قيد التطوير (ألعاب الهومبرو) */
-    .dev-box {
-      grid-column: 1 / -1;
-      padding: 28px 18px;
-      border-radius: 18px;
-      background: var(--panel);
-      border: 1px dashed var(--accent);
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .dev-box h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--accent); }
-    .dev-box p { margin: 0 auto; max-width: 520px; color: var(--muted); font-size: 0.92rem; }
-
     /* القائمة الجانبية */
     .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.65); }
     .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(290px, 84vw); z-index: 70; background: var(--panel); border-left: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
@@ -310,7 +297,7 @@
       <img class="app-icon" src="assets/logo.png" alt="شعار خزنة PSP العربية" />
       <div>
         <h1 class="brand-title">خزنة PSP العربية</h1>
-        <p class="brand-sub">أرشيف الألعاب المعربة</p>
+        <p class="brand-sub">أرشيف الألعاب المعربة والبورتات</p>
       </div>
     </div>
     <div class="header-actions">
@@ -324,7 +311,7 @@
   <main class="container">
     <div class="controls-row">
       <div class="search-box">
-        <input id="searchInput" class="search-input" type="search" placeholder="ابحث عن لعبة أو معرّب..." autocomplete="off" />
+        <input id="searchInput" class="search-input" type="search" placeholder="ابحث عن لعبة أو بورت أو معرّب..." autocomplete="off" />
         <button id="clearSearchBtn" type="button" class="search-clear" aria-label="مسح البحث" hidden>✕</button>
       </div>
       <select id="sortSelect" class="sort-select" aria-label="ترتيب الألعاب">
@@ -401,13 +388,36 @@
   <div id="lightbox" class="lightbox" hidden><img id="lightboxImg" alt="معاينة الصورة" /></div>
 
   <script>
-    /* بيانات الألعاب:
+    /* بيانات الألعاب والبورتات:
        - slug: اسم مجلد الصور داخل assets/games/
-       - format: صيغة الملف (CHD أو ISO)
+       - format: صيغة الملف (CHD أو ISO أو PORT)
        - badge: شارة مثل "جديد"
-       - hidePendingVideo: إخفاء عبارة "قيد الرفع" للألعاب التي لن يُضاف لها فيديو
+       - hidePendingVideo: إخفاء قسم الفيديو وعبارة "قيد الرفع"
     */
     const GAMES = [
+      {
+        slug: "cuphead-rust",
+        titleAr: "كاب هيد (بورت Rust)",
+        titleEn: "Cuphead Rust Port",
+        category: "homebrew",
+        categoryAr: "ألعاب الهومبرو",
+        format: "PORT",
+        badge: "جديد",
+        translator: "بورت Rust",
+        team: "PSP Homebrew",
+        platform: "PSP / PPSSPP",
+        galleryCount: 7,
+        youtubeId: "",
+        hidePendingVideo: true,
+        desc: "بورت لعبة كاب هيد المبني بلغة Rust لمنصة PSP مع قوائم، متجر، خريطة عالم، ومعارك زعماء.",
+        notes: "فك ضغط ملف CupheadRust.zip بعد التحميل وضع ملف الهومبرو داخل مجلد PSP/GAME.",
+        installSteps: [
+          "حمّل ملف CupheadRust.zip من MediaFire.",
+          "فك الضغط عن الأرشيف في جهازك.",
+          "انقل مجلد البورت إلى المسار PSP/GAME/ ثم شغّله من PPSSPP أو الجهاز."
+        ],
+        downloads: [{ label: "تحميل MediaFire (CupheadRust.zip)", url: "https://www.mediafire.com/file/2bo9zkxzqa88wkr/CupheadRust.zip/file" }]
+      },
       {
         slug: "ff3-ar",
         titleAr: "فاينل فانتسي 3",
@@ -685,7 +695,6 @@
     }
 
     function getFilteredGames() {
-      if (state.category === "homebrew") return [];
       const q = state.query.trim().toLowerCase();
       const list = GAMES.filter((g) => {
         if (state.category !== "all" && g.category !== state.category) return false;
@@ -708,19 +717,8 @@
       activeFilterLabel.textContent = `التصنيف: ${state.categoryLabel}`;
       gamesGrid.innerHTML = "";
 
-      if (state.category === "homebrew") {
-        resultsCount.textContent = "عدد الألعاب: 0";
-        gamesGrid.innerHTML = `
-          <div class="dev-box">
-            <h2>ألعاب الهومبرو — قيد التطوير</h2>
-            <p>هذا القسم مخصص لألعاب وإصدارات PSP Homebrew المنزلية، وجارٍ تجهيزه وإضافة الألعاب قريباً.</p>
-          </div>
-        `;
-        return;
-      }
-
       const list = getFilteredGames();
-      resultsCount.textContent = `عدد الألعاب: ${list.length}`;
+      resultsCount.textContent = `عدد العناصر: ${list.length}`;
 
       if (!list.length) {
         gamesGrid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1">لا توجد نتائج مطابقة.</p>`;
@@ -790,7 +788,7 @@
 
       if (game.installSteps?.length) {
         modalInstallGuide.hidden = false;
-        modalInstallGuide.innerHTML = `<strong>طريقة تركيب التعريب في PPSSPP:</strong><ol>${game.installSteps.map((s) => `<li>${s}</li>`).join("")}</ol>`;
+        modalInstallGuide.innerHTML = `<strong>طريقة التشغيل في PPSSPP:</strong><ol>${game.installSteps.map((s) => `<li>${s}</li>`).join("")}</ol>`;
       } else {
         modalInstallGuide.hidden = true;
         modalInstallGuide.innerHTML = "";
