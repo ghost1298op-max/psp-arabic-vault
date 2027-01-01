@@ -3,30 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>خزنة PSP العربية — PSP Arabic Vault | أرشيف ألعاب PSP المعربة</title>
-  <meta name="description" content="خزنة PSP العربية (PSP Arabic Vault) لأرشيف ألعاب PSP المعربة: إله الحرب، سلاسل أوليمبس، شبح إسبرطة، جحيم دانتي، ياكوزا، غان، مانهانت 2، أساسنز كريد، ميدال أوف أونر، غوست رايدر، فاينل فانتسي 3، المحاربون، وأسطورة الأبطال 3." />
+  <title>خزنة PSP العربية — أرشيف الألعاب المعربة</title>
+  <meta name="description" content="خزنة PSP العربية لأرشيف ألعاب PSP المعربة مع أغلفة، صور من داخل التجربة، أسماء المعرّبين، روابط التحميل، ومقاطع فيديو." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ghost1298op-max.github.io/psp-arabic-vault/" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ar_AR" />
-  <meta property="og:title" content="خزنة PSP العربية — PSP Arabic Vault" />
-  <meta property="og:description" content="مكتبة ألعاب PSP المعربة مع أغلفة، صور من داخل التجربة، أسماء المعرّبين، روابط التحميل، ومقاطع فيديو." />
-  <meta property="og:url" content="https://ghost1298op-max.github.io/psp-arabic-vault/" />
-  <meta property="og:image" content="https://ghost1298op-max.github.io/psp-arabic-vault/assets/logo.png" />
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "خزنة PSP العربية",
-      "alternateName": "PSP Arabic Vault",
-      "url": "https://ghost1298op-max.github.io/psp-arabic-vault/",
-      "inLanguage": "ar",
-      "description": "أرشيف ألعاب PSP المعربة مع تفاصيل التعريب والمنصة وروابط التحميل."
-    }
-  </script>
-
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="apple-touch-icon" href="assets/logo.png" />
   <style>
@@ -81,10 +61,7 @@
       transition: background-color 0.2s, color 0.2s;
     }
 
-    body.modal-open {
-      overflow: hidden;
-      touch-action: none;
-    }
+    body.modal-open { overflow: hidden; touch-action: none; }
 
     .topbar {
       position: sticky;
@@ -100,45 +77,12 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .app-icon { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; border: 1px solid var(--badge-border); background: var(--panel-2); }
+    .brand-title { margin: 0; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { margin: 0; font-size: 0.75rem; color: var(--muted); }
 
-    .app-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--badge-border);
-      background: var(--panel-2);
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      margin: 0;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
       width: 40px;
       height: 40px;
@@ -149,44 +93,18 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      flex-shrink: 0;
       font-size: 1.05rem;
     }
-
     .icon-btn:hover { border-color: var(--accent); }
 
-    .hamburger {
-      width: 19px;
-      display: grid;
-      gap: 4px;
-    }
+    .hamburger { width: 19px; display: grid; gap: 4px; }
+    .hamburger span { display: block; height: 2.2px; border-radius: 999px; background: currentColor; }
 
-    .hamburger span {
-      display: block;
-      height: 2.2px;
-      border-radius: 999px;
-      background: currentColor;
-    }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 14px 12px 36px;
-    }
-
-    .controls-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .controls-row { grid-template-columns: 1fr; }
-    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 14px 12px 36px; }
+    .controls-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 640px) { .controls-row { grid-template-columns: 1fr; } }
 
     .search-box { position: relative; }
-
     .search-input {
       width: 100%;
       padding: 11px 40px 11px 14px;
@@ -197,7 +115,6 @@
       font-size: 0.92rem;
       outline: none;
     }
-
     .search-input:focus { border-color: var(--accent); }
 
     .search-clear {
@@ -220,21 +137,11 @@
       background: var(--panel);
       color: var(--text);
       font-size: 0.88rem;
-      outline: none;
       cursor: pointer;
     }
 
-    .chips-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-
+    .chips-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .chips-bar::-webkit-scrollbar { display: none; }
-
     .chip-btn {
       flex-shrink: 0;
       padding: 6px 12px;
@@ -245,37 +152,12 @@
       font-size: 0.82rem;
       cursor: pointer;
     }
+    .chip-btn.active { background: var(--badge-bg); border-color: var(--accent); color: var(--text); font-weight: 600; }
 
-    .chip-btn.active {
-      background: var(--badge-bg);
-      border-color: var(--accent);
-      color: var(--text);
-      font-weight: 600;
-    }
+    .stats-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 0.84rem; }
 
-    .stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (min-width: 720px) {
-      .grid {
-        grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-        gap: 16px;
-      }
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 16px; } }
 
     .card {
       background: var(--panel);
@@ -289,40 +171,11 @@
       transition: transform 0.18s, border-color 0.18s;
       min-width: 0;
     }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
-    .cover-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      background: var(--cover-bg);
-      overflow: hidden;
-      padding: 0;
-    }
-
-    .cover-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .cover-fallback {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 10px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: var(--panel-2);
-    }
+    .cover-wrap { position: relative; width: 100%; aspect-ratio: 2 / 3; background: var(--cover-bg); overflow: hidden; }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .cover-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); }
 
     .card-tag {
       position: absolute;
@@ -335,300 +188,62 @@
       background: rgba(11, 15, 25, 0.88);
       color: #34d399;
       border: 1px solid rgba(52, 211, 153, 0.45);
-      backdrop-filter: blur(6px);
     }
 
-    .card-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    @media (min-width: 720px) {
-      .card-body { padding: 13px; gap: 6px; }
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 0.88rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    @media (min-width: 720px) {
-      .card-title { font-size: 1rem; }
-    }
-
-    .card-sub {
-      margin: 0;
-      font-size: 0.72rem;
-      color: var(--accent-2);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .meta-line {
-      margin: 0;
-      font-size: 0.73rem;
-      color: var(--meta);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    @media (min-width: 720px) { .card-body { padding: 13px; gap: 6px; } }
+    .card-title { margin: 0; font-size: 0.88rem; font-weight: 700; line-height: 1.3; }
+    @media (min-width: 720px) { .card-title { font-size: 1rem; } }
+    .card-sub { margin: 0; font-size: 0.72rem; color: var(--accent-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta-line { margin: 0; font-size: 0.73rem; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .meta-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
 
-    .badge {
-      font-size: 0.66rem;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid var(--badge-border);
-    }
-
-    .badge-warn {
-      background: rgba(245, 158, 11, 0.16);
-      color: #d97706;
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    :root[data-theme="dark"] .badge-warn {
-      color: #fde68a;
-    }
+    .badge { font-size: 0.66rem; padding: 2px 6px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--badge-border); }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: #d97706; border-color: rgba(245, 158, 11, 0.35); }
+    :root[data-theme="dark"] .badge-warn { color: #fde68a; }
 
     .card-desc { display: none; }
-
     @media (min-width: 720px) {
-      .card-desc {
-        display: -webkit-box;
-        margin: 2px 0 0;
-        font-size: 0.82rem;
-        color: var(--muted);
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
+      .card-desc { display: -webkit-box; margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     }
 
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.65);
-    }
+    .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.65); }
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(290px, 84vw); z-index: 70; background: var(--panel); border-left: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .drawer-btn { width: 100%; text-align: right; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 0.9rem; cursor: pointer; }
+    .drawer-btn.active { border-color: var(--accent); background: var(--badge-bg); }
 
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(290px, 84vw);
-      z-index: 70;
-      background: var(--panel);
-      border-left: 1px solid var(--border);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .drawer-btn {
-      width: 100%;
-      text-align: right;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .drawer-btn.active {
-      border-color: var(--accent);
-      background: var(--badge-bg);
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      display: grid;
-      place-items: center;
-      padding: 12px;
-      background: rgba(0, 0, 0, 0.82);
-      overscroll-behavior: contain;
-    }
-
-    .modal-card {
-      width: min(860px, 100%);
-      max-height: 88vh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-top {
-      position: sticky;
-      top: -16px;
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0 12px;
-      margin-bottom: 10px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-    }
-
+    .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 12px; background: rgba(0, 0, 0, 0.82); overscroll-behavior: contain; }
+    .modal-card { width: min(860px, 100%); max-height: 88vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+    .modal-top { position: sticky; top: -16px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 12px; margin-bottom: 10px; background: var(--panel); border-bottom: 1px solid var(--border); }
     .modal-title { margin: 0; font-size: 1.1rem; }
     .modal-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 
-    .info-box {
-      margin: 0 0 12px;
-      color: var(--text);
-      background: var(--panel-2);
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-
+    .info-box, .install-guide { margin: 0 0 12px; padding: 12px; border-radius: 12px; font-size: 0.88rem; }
+    .info-box { background: var(--panel-2); border: 1px solid var(--border); }
     .info-box p { margin: 0 0 6px; }
     .info-box p:last-child { margin-bottom: 0; }
-
-    .install-guide {
-      margin: 0 0 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      font-size: 0.88rem;
-    }
-
+    .install-guide { background: var(--badge-bg); border: 1px solid var(--badge-border); }
     .install-guide strong { color: var(--accent); display: block; margin-bottom: 6px; }
     .install-guide ol { margin: 0; padding-right: 18px; }
-    .install-guide li { margin-bottom: 4px; }
 
-    .downloads-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), #0284c7);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
+    .downloads-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .dl-btn { display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 11px; background: linear-gradient(135deg, var(--accent), #0284c7); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
 
     .section-heading { margin: 14px 0 8px; font-size: 0.96rem; color: var(--accent-2); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .gallery-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--cover-bg); border-radius: 10px; border: 1px solid var(--border); cursor: pointer; }
 
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 8px;
-    }
-
-    .gallery-grid img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      background: var(--cover-bg);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .video-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid var(--border);
-    }
-
+    .video-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--border); }
     .video-frame iframe { width: 100%; height: 100%; border: 0; }
+    .pending-video { margin: 0; padding: 12px; border-radius: 12px; background: var(--panel-2); border: 1px dashed var(--border); color: var(--muted); font-size: 0.86rem; }
 
-    .pending-video {
-      margin: 0;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--panel-2);
-      border: 1px dashed var(--border);
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      background: rgba(0, 0, 0, 0.94);
-    }
-
+    .lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.94); }
     .lightbox img { max-width: 100%; max-height: 86vh; object-fit: contain; border-radius: 12px; }
 
-    .footer {
-      margin-top: 30px;
-      padding: 18px 12px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .social-link {
-      color: var(--text);
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      font-size: 0.84rem;
-    }
-
+    .footer { margin-top: 30px; padding: 18px 12px; text-align: center; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .social-link { color: var(--text); text-decoration: none; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); font-size: 0.84rem; }
     .social-link:hover { border-color: var(--accent); color: var(--accent); }
 
     [hidden] { display: none !important; }
@@ -644,11 +259,9 @@
       </div>
     </div>
     <div class="header-actions">
-      <button id="themeBtn" type="button" class="icon-btn" aria-label="تبديل الوضع المظلم والأبيض" title="تبديل الوضع">☀️</button>
+      <button id="themeBtn" type="button" class="icon-btn" aria-label="تبديل الوضع">☀️</button>
       <button id="menuBtn" type="button" class="icon-btn" aria-label="فتح القائمة" aria-expanded="false">
-        <span class="hamburger" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
+        <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
     </div>
   </header>
@@ -656,23 +269,17 @@
   <main class="container">
     <div class="controls-row">
       <div class="search-box">
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="ابحث عن لعبة أو معرّب (مثال: فاينل فانتسي، المحاربون، أسطورة الأبطال، MX60)..."
-          autocomplete="off"
-        />
+        <input id="searchInput" class="search-input" type="search" placeholder="ابحث عن لعبة أو معرّب..." autocomplete="off" />
         <button id="clearSearchBtn" type="button" class="search-clear" aria-label="مسح البحث" hidden>✕</button>
       </div>
       <select id="sortSelect" class="sort-select" aria-label="ترتيب الألعاب">
-        <option value="featured">الترتيب: الأحدث والمضافة</option>
+        <option value="featured">الترتيب: الأحدث</option>
         <option value="title">الترتيب: أبجدي (أ - ي)</option>
         <option value="gallery">الترتيب: الأكثر صوراً</option>
       </select>
     </div>
 
-    <div id="chipsBar" class="chips-bar" aria-label="تصنيفات سريعة">
+    <div id="chipsBar" class="chips-bar">
       <button type="button" class="chip-btn active" data-filter="all" data-label="الكل">الكل</button>
       <button type="button" class="chip-btn" data-filter="action" data-label="أكشن ومغامرات">أكشن ومغامرات</button>
       <button type="button" class="chip-btn" data-filter="fighting" data-label="قتال وتصفيات">قتال وتصفيات</button>
@@ -692,12 +299,12 @@
         <a class="social-link" href="https://www.youtube.com/@Ghost-j9g4g" target="_blank" rel="noopener noreferrer">YouTube: @Ghost-j9g4g</a>
         <a class="social-link" href="https://www.tiktok.com/@ghost24o0" target="_blank" rel="noopener noreferrer">TikTok: @ghost24o0</a>
       </div>
-      <div>خزنة PSP العربية — جميع الحقوق محفوظة © 2026</div>
+      <div>خزنة PSP العربية © 2026</div>
     </footer>
   </main>
 
   <div id="drawerBackdrop" class="backdrop" hidden></div>
-  <aside id="drawer" class="drawer" hidden aria-label="القائمة الجانبية">
+  <aside id="drawer" class="drawer" hidden>
     <div class="drawer-head">
       <strong>التصنيفات</strong>
       <button id="closeDrawerBtn" type="button" class="icon-btn" aria-label="إغلاق القائمة">✕</button>
@@ -726,68 +333,52 @@
       <div id="modalGallery" class="gallery-grid"></div>
 
       <h3 class="section-heading">فيديو التجربة</h3>
-      <div id="videoSection" hidden>
-        <div id="videoMount" class="video-frame"></div>
-      </div>
+      <div id="videoSection" hidden><div id="videoMount" class="video-frame"></div></div>
       <p id="pendingVideoMsg" class="pending-video" hidden>فيديو التجربة قيد الرفع وسيتم إضافته في التحديث القادم.</p>
     </div>
   </div>
 
-  <div id="lightbox" class="lightbox" hidden>
-    <img id="lightboxImg" alt="معاينة الصورة" />
-  </div>
+  <div id="lightbox" class="lightbox" hidden><img id="lightboxImg" alt="معاينة الصورة" /></div>
 
   <script>
     const GAMES = [
       {
-        slug: "final-fantasy-3",
+        slug: "ff3-ar",
         titleAr: "فاينل فانتسي 3",
         titleEn: "Final Fantasy III",
         category: "rpg",
         categoryAr: "أدوار (RPG)",
         badge: "جديد",
         translator: "تعريب الحلم المتجدد",
-        publisher: "تعريب الحلم المتجدد",
         team: "تعريب الحلم المتجدد",
         platform: "PSP / PPSSPP",
         galleryCount: 7,
         youtubeId: "PspfG7ntnSc",
         desc: "نسخة معربة من فاينل فانتسي 3 بصيغة CHD مرفقة مع حزمة رسوميات TEXTURES لتشغيل التعريب على PPSSPP.",
-        notes: "تعريب: تعريب الحلم المتجدد — التحميل يشمل ملف CHD ومجلد الرسوميات.",
+        notes: "التحميل يشمل ملف CHD ومجلد الرسوميات.",
         installSteps: [
           "فك ضغط الملف المضغوط بعد التحميل من MediaFire.",
           "انقل ملف اللعبة (.chd) إلى مجلد الألعاب في جهازك.",
-          "انقل مجلد الرسوميات (TEXTURES) إلى المسار PSP/TEXTURES/ (مع مطابقة معرّف اللعبة).",
-          "افتح PPSSPP وفعّل خيار استبدال الرسوميات (Replace textures) ثم شغّل اللعبة."
+          "انقل مجلد الرسوميات (TEXTURES) إلى المسار PSP/TEXTURES/.",
+          "فعّل Replace textures في PPSSPP ثم شغّل اللعبة."
         ],
-        downloads: [
-          {
-            label: "تحميل MediaFire (CHD + TEXTURES)",
-            url: "https://www.mediafire.com/file/ssglzo3cv8mpan5/Final_Fantasy_III_PSP_Arabic_With_Textures.zip/file"
-          }
-        ]
+        downloads: [{ label: "تحميل MediaFire (CHD + TEXTURES)", url: "https://www.mediafire.com/file/ssglzo3cv8mpan5/Final_Fantasy_III_PSP_Arabic_With_Textures.zip/file" }]
       },
       {
-        slug: "the-warriors",
+        slug: "warriors-ar",
         titleAr: "المحاربون",
         titleEn: "The Warriors",
         category: "action",
         categoryAr: "أكشن ومغامرات",
         badge: "جديد",
         translator: "أحمد",
-        publisher: "فريق مجد للتعريب",
         team: "فريق مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 9,
         youtubeId: "HUep--sgvNc",
-        desc: "تعريب للقوائم والحوارات والمهمات في لعبة الأكشن والقتال الشهيرة المحاربون (CHD).",
+        desc: "تعريب للقوائم والحوارات والمهمات في لعبة الأكشن والقتال المحاربون (CHD).",
         notes: "المعرّب: أحمد — الفريق: فريق مجد للتعريب.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (CHD.ZIP)",
-            url: "https://www.mediafire.com/file/968lnkp8l7pnak5/The-Warriors-PSP-Arabic.zip/file"
-          }
-        ]
+        downloads: [{ label: "تحميل MediaFire (CHD.ZIP)", url: "https://www.mediafire.com/file/968lnkp8l7pnak5/The-Warriors-PSP-Arabic.zip/file" }]
       },
       {
         slug: "legend-of-heroes-3-song-of-the-ocean",
@@ -797,19 +388,12 @@
         categoryAr: "أدوار (RPG)",
         badge: "CHD مضغوط",
         translator: "فريق الأسمر",
-        publisher: "فريق الأسمر",
         team: "فريق الأسمر",
         platform: "PSP / PPSSPP",
         galleryCount: 4,
         youtubeId: "LqyUptGfrKY",
-        desc: "تعريب الجزء الثالث غربياً (الخامس يابانياً) من سلسلة أسطورة الأبطال بحزمة CHD مضغوطة.",
-        notes: "الفريق: فريق الأسمر — فك الضغط أولاً للحصول على ملف CHD.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (CHD.ZIP)",
-            url: "https://www.mediafire.com/file/xz1ovkhm46x9tv4/The_Legend_of_Heroes_V_-_Arabic_Edition.chd.zip/file"
-          }
-        ]
+        desc: "تعريب الجزء الثالث غربياً من سلسلة أسطورة الأبطال بحزمة CHD مضغوطة.",
+        downloads: [{ label: "تحميل MediaFire (CHD.ZIP)", url: "https://www.mediafire.com/file/xz1ovkhm46x9tv4/The_Legend_of_Heroes_V_-_Arabic_Edition.chd.zip/file" }]
       },
       {
         slug: "assassins-creed-bloodlines",
@@ -818,19 +402,12 @@
         category: "action",
         categoryAr: "أكشن ومغامرات",
         translator: "يونس",
-        publisher: "مجد للتعريب",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 7,
         youtubeId: "",
-        desc: "تعريب للقوائم والحوارات والمهام الرئيسية مع الحفاظ على تجربة اللعب الأصلية.",
-        notes: "تعريب: يونس — النشر: مجد للتعريب.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ZIP)",
-            url: "https://www.mediafire.com/file/n9chjs6kbwdlivq/Assassin%2527s_Creed_Bloodlines%2528Arabic%2529.zip/file"
-          }
-        ]
+        desc: "تعريب للقوائم والحوارات والمهام الرئيسية.",
+        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/n9chjs6kbwdlivq/Assassin%2527s_Creed_Bloodlines%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "chains-of-olympus",
@@ -838,20 +415,13 @@
         titleEn: "God of War: Chains of Olympus",
         category: "action",
         categoryAr: "أكشن ومغامرات",
-        translator: "أحمد وحسن (إعداد التعريب)",
-        publisher: "مجد للتعريب",
+        translator: "أحمد وحسن",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "EuA0KsdDLIY",
         desc: "نسخة معربة للقوائم والحوارات والمشاهد القصصية.",
-        notes: "إعداد التعريب: أحمد وحسن — الفريق: مجد للتعريب.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ZIP)",
-            url: "https://www.mediafire.com/file/uruon1zv8verled/God_of_War-Chains_of_Olympus_%2528Arabic%2529.zip/file"
-          }
-        ]
+        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/uruon1zv8verled/God_of_War-Chains_of_Olympus_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "ghost-of-sparta",
@@ -860,19 +430,12 @@
         category: "action",
         categoryAr: "أكشن ومغامرات",
         translator: "مصطفى",
-        publisher: "مجد للتعريب",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "0HLUa9KjglE",
         desc: "تعريب للنصوص والقوائم والحوارات وتطويرات الأسلحة.",
-        notes: "المعرّب: مصطفى.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ZIP)",
-            url: "https://www.mediafire.com/file/9vs8m6xtrlkqhpj/God_of_War-Ghost_of_Sparta_%2528Arabic%2529.zip/file"
-          }
-        ]
+        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/9vs8m6xtrlkqhpj/God_of_War-Ghost_of_Sparta_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "dantes-inferno",
@@ -881,19 +444,12 @@
         category: "action",
         categoryAr: "أكشن ومغامرات",
         translator: "أحمد، يونس، وأمير",
-        publisher: "مجد للتعريب",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 8,
         youtubeId: "S-caUHg8GqI",
-        desc: "تعريب كامل للحوارات والقوائم والمشاهد السينمائية مع مراجعة دقيقة للنصوص.",
-        notes: "فريق التعريب: مجد للتعريب — المعرّبون: أحمد، يونس، وأمير.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ZIP)",
-            url: "https://www.mediafire.com/file/1mwdx64um2buk4o/Dante%2527s_Inferno_%2528Arabic%2529.zip/file"
-          }
-        ]
+        desc: "تعريب كامل للحوارات والقوائم والمشاهد السينمائية.",
+        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/1mwdx64um2buk4o/Dante%2527s_Inferno_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "dragon-ball-shin-budokai",
@@ -902,19 +458,12 @@
         category: "fighting",
         categoryAr: "قتال وتصفيات",
         translator: "MX60",
-        publisher: "مجد للتعريب",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "",
-        desc: "نسخة معرّبة للقوائم والحوارات والمشاهد مع أطوار قتال متكاملة.",
-        notes: "المعرّب: MX60 — تشمل قوائم القتال والأطوار والحوارات لنسخة Another Road.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ZIP)",
-            url: "https://www.mediafire.com/file/j0h5es7aeytsyt7/Dragon_Ball_Z_-_Shin_Budokai_-_Another_Road_%2528Arabic%2529.zip/file"
-          }
-        ]
+        desc: "نسخة معرّبة للقوائم والحوارات والمشاهد لنسخة Another Road.",
+        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/j0h5es7aeytsyt7/Dragon_Ball_Z_-_Shin_Budokai_-_Another_Road_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "ghost-rider",
@@ -923,19 +472,12 @@
         category: "action",
         categoryAr: "أكشن ومغامرات",
         translator: "يونس",
-        publisher: "مجد للتعريب",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 4,
         youtubeId: "BTCgopODXas",
         desc: "تعريب للقوائم والنصوص الأساسية وأهداف المراحل.",
-        notes: "المعرّب: يونس — فريق التعريب: مجد للتعريب.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ZIP)",
-            url: "https://www.mediafire.com/file/qlgkvl18jvoliul/Ghost_Rider_%2528Europe%2529_%2528Arabic%2529.zip/file"
-          }
-        ]
+        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/qlgkvl18jvoliul/Ghost_Rider_%2528Europe%2529_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "gun",
@@ -945,19 +487,12 @@
         categoryAr: "تصويب",
         badge: "ISO",
         translator: "يونس",
-        publisher: "مجد للتعريب",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "VyHkIrXD46A",
-        desc: "تعريب للقوائم والحوارات والمشاهد في عالم الغرب المفتوح (صيغة ISO).",
-        notes: "المعرّب: يونس — الفريق: مجد للتعريب.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ISO.ZIP)",
-            url: "https://www.mediafire.com/file/gulm6h9ak7c2byt/GUN_PSP_AR_Younes_ISO.zip/file"
-          }
-        ]
+        desc: "تعريب للقوائم والحوارات والمشاهد بصيغة ISO.",
+        downloads: [{ label: "تحميل MediaFire (ISO.ZIP)", url: "https://www.mediafire.com/file/gulm6h9ak7c2byt/GUN_PSP_AR_Younes_ISO.zip/file" }]
       },
       {
         slug: "manhunt-2",
@@ -966,19 +501,12 @@
         category: "shooter",
         categoryAr: "تصويب",
         translator: "",
-        publisher: "مجد للتعريب",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 6,
         youtubeId: "c0720ULryj8",
         desc: "تعريب للقوائم والحوارات والتعليمات داخل المراحل.",
-        notes: "من فريق مجد للتعريب.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ZIP)",
-            url: "https://www.mediafire.com/file/81lbov5ivqomrcv/Manhunt-2-Uncensored_%2528Arabic%2529_%255BMajd%255D.zip/file"
-          }
-        ]
+        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/81lbov5ivqomrcv/Manhunt-2-Uncensored_%2528Arabic%2529_%255BMajd%255D.zip/file" }]
       },
       {
         slug: "medal-of-honor-heroes-2",
@@ -987,19 +515,12 @@
         category: "shooter",
         categoryAr: "تصويب",
         translator: "شهم",
-        publisher: "مجد للتعريب",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "6RcyOc5Nthw",
-        desc: "تعريب للقوائم وأهداف المهام العسكرية وتفاصيل الإحاطات.",
-        notes: "المعرّب: شهم — فريق التعريب: مجد للتعريب.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ZIP)",
-            url: "https://www.mediafire.com/file/8hyr5aff6sriho0/Medal_of_Honor_%2528Arabic%2529.zip/file"
-          }
-        ]
+        desc: "تعريب للقوائم وأهداف المهام العسكرية.",
+        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/8hyr5aff6sriho0/Medal_of_Honor_%2528Arabic%2529.zip/file" }]
       },
       {
         slug: "yakuza-kurohyou",
@@ -1008,71 +529,16 @@
         category: "fighting",
         categoryAr: "قتال وتصفيات",
         translator: "يونس",
-        publisher: "مجد للتعريب",
         team: "مجد للتعريب",
         platform: "PSP / PPSSPP",
         galleryCount: 5,
         youtubeId: "IR_YGDYPmuQ",
-        desc: "تعريب للقوائم والحوارات والمشاهد الجانبية وأساليب القتال.",
-        notes: "تعريب: يونس — النشر: مجد للتعريب.",
-        downloads: [
-          {
-            label: "تحميل MediaFire (ZIP)",
-            url: "https://www.mediafire.com/file/uve8wpvedaex8c0/Kurohyou_Arabic_Full.zip/file"
-          }
-        ]
+        desc: "تعريب للقوائم والحوارات والمشاهد الجانبية.",
+        downloads: [{ label: "تحميل MediaFire (ZIP)", url: "https://www.mediafire.com/file/uve8wpvedaex8c0/Kurohyou_Arabic_Full.zip/file" }]
       }
     ];
 
     const IMG_EXTS = ["jpg", "jpeg", "png", "webp"];
-
-    function loadWithFallback(imgEl, basePath, onExhausted) {
-      let idx = 0;
-
-      const tryNext = () => {
-        if (idx >= IMG_EXTS.length) {
-          imgEl.onerror = null;
-          if (typeof onExhausted === "function") onExhausted();
-          return;
-        }
-        const ext = IMG_EXTS[idx++];
-        imgEl.src = `${basePath}.${ext}`;
-      };
-
-      imgEl.onerror = tryNext;
-      tryNext();
-    }
-
-    function normalizeArabic(str = "") {
-      return String(str)
-        .toLowerCase()
-        .replace(/[\u064B-\u065F\u0670]/g, "")
-        .replace(/[أإآا]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .replace(/ؤ/g, "و")
-        .replace(/ئ/g, "ي")
-        .replace(/[^\p{L}\p{N}\s]+/gu, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function sanitizeDesc(text = "") {
-      return String(text)
-        .replace(/نبذة عن اللعبة وتفاصيل التعريب/g, "")
-        .replace(/باتش/g, "")
-        .replace(/اضغط للتكبير/g, "")
-        .replace(/\s{2,}/g, " ")
-        .trim();
-    }
-
-    function formatCreditLine(game) {
-      const parts = [];
-      if (game.translator) parts.push(`المعرّب: ${game.translator}`);
-      if (game.team && game.team !== game.translator) parts.push(`الفريق: ${game.team}`);
-      return parts.join(" — ") || "من فريق مجد للتعريب";
-    }
-
     const state = { query: "", category: "all", categoryLabel: "الكل", sort: "featured" };
 
     const themeBtn = document.getElementById("themeBtn");
@@ -1101,6 +567,20 @@
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
 
+    function loadWithFallback(imgEl, basePath, onExhausted) {
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= IMG_EXTS.length) {
+          imgEl.onerror = null;
+          if (onExhausted) onExhausted();
+          return;
+        }
+        imgEl.src = `${basePath}.${IMG_EXTS[idx++]}`;
+      };
+      imgEl.onerror = tryNext;
+      tryNext();
+    }
+
     function applyTheme(theme) {
       const next = theme === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
@@ -1108,50 +588,37 @@
       try { localStorage.setItem("psp_vault_theme", next); } catch (_) {}
     }
 
-    (() => {
-      let saved = "dark";
-      try { saved = localStorage.getItem("psp_vault_theme") || "dark"; } catch (_) {}
-      applyTheme(saved);
-    })();
+    try { applyTheme(localStorage.getItem("psp_vault_theme") || "dark"); } catch (_) { applyTheme("dark"); }
+    themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
-    themeBtn.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-
-    function syncBodyScrollLock() {
-      const locked = !gameModal.hidden || !drawer.hidden || !lightbox.hidden;
-      document.body.classList.toggle("modal-open", locked);
+    function syncScrollLock() {
+      document.body.classList.toggle("modal-open", !gameModal.hidden || !drawer.hidden || !lightbox.hidden);
     }
 
     function applyFilter(filter, label) {
       state.category = filter;
       state.categoryLabel = label || "الكل";
-      document.querySelectorAll("[data-filter]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.filter === filter);
-      });
+      document.querySelectorAll("[data-filter]").forEach((btn) => btn.classList.toggle("active", btn.dataset.filter === filter));
       renderGrid();
     }
 
     function getFilteredGames() {
-      const q = normalizeArabic(state.query);
-      const list = GAMES.filter((game) => {
-        const matchesCat = state.category === "all" || game.category === state.category;
-        if (!matchesCat) return false;
+      const q = state.query.trim().toLowerCase();
+      const list = GAMES.filter((g) => {
+        if (state.category !== "all" && g.category !== state.category) return false;
         if (!q) return true;
-        const hay = normalizeArabic(
-          `${game.titleAr} ${game.titleEn} ${game.slug} ${game.categoryAr} ${game.translator} ${game.team} ${game.publisher} ${game.platform} ${sanitizeDesc(game.desc)} ${game.notes || ""}`
-        );
-        return hay.includes(q);
+        return `${g.titleAr} ${g.titleEn} ${g.slug} ${g.translator || ""} ${g.team || ""} ${g.desc}`.toLowerCase().includes(q);
       });
-
-      if (state.sort === "title") {
-        return [...list].sort((a, b) => a.titleAr.localeCompare(b.titleAr, "ar"));
-      }
-      if (state.sort === "gallery") {
-        return [...list].sort((a, b) => b.galleryCount - a.galleryCount);
-      }
+      if (state.sort === "title") return [...list].sort((a, b) => a.titleAr.localeCompare(b.titleAr, "ar"));
+      if (state.sort === "gallery") return [...list].sort((a, b) => b.galleryCount - a.galleryCount);
       return list;
+    }
+
+    function formatCreditLine(game) {
+      const parts = [];
+      if (game.translator) parts.push(`المعرّب: ${game.translator}`);
+      if (game.team && game.team !== game.translator) parts.push(`الفريق: ${game.team}`);
+      return parts.join(" — ") || "من فريق مجد للتعريب";
     }
 
     function renderGrid() {
@@ -1161,7 +628,7 @@
       gamesGrid.innerHTML = "";
 
       if (!list.length) {
-        gamesGrid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1">لا توجد نتائج مطابقة لبحثك.</p>`;
+        gamesGrid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1">لا توجد نتائج مطابقة.</p>`;
         return;
       }
 
@@ -1170,11 +637,8 @@
         card.className = "card";
         card.tabIndex = 0;
 
-        const cleanDesc = sanitizeDesc(game.desc);
-        const dlCount = Array.isArray(game.downloads) ? game.downloads.length : 0;
-        const videoBadge = game.youtubeId
-          ? `<span class="badge">فيديو</span>`
-          : `<span class="badge badge-warn">قيد الرفع</span>`;
+        const dlCount = game.downloads?.length || 0;
+        const videoBadge = game.youtubeId ? `<span class="badge">فيديو</span>` : `<span class="badge badge-warn">قيد الرفع</span>`;
 
         card.innerHTML = `
           <div class="cover-wrap">
@@ -1191,7 +655,7 @@
               <span class="badge">${dlCount ? `${dlCount} رابط` : "بدون رابط"}</span>
               ${videoBadge}
             </div>
-            <p class="card-desc">${cleanDesc}</p>
+            <p class="card-desc">${game.desc}</p>
           </div>
         `;
 
@@ -1203,56 +667,35 @@
         });
 
         card.addEventListener("click", () => openModal(game));
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openModal(game);
-          }
-        });
-
+        card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(game); } });
         gamesGrid.appendChild(card);
       }
     }
 
     function openModal(game) {
       modalTitle.textContent = game.titleAr;
-      const metaBadges = [
+      const meta = [
         `<span class="badge">${game.titleEn}</span>`,
         `<span class="badge">${game.categoryAr}</span>`,
         `<span class="badge">المنصة: ${game.platform}</span>`
       ];
-      if (game.translator) metaBadges.push(`<span class="badge">المعرّب: ${game.translator}</span>`);
-      if (game.team && game.team !== game.translator) metaBadges.push(`<span class="badge">الفريق: ${game.team}</span>`);
-      modalMeta.innerHTML = metaBadges.join("");
+      if (game.translator) meta.push(`<span class="badge">المعرّب: ${game.translator}</span>`);
+      if (game.team && game.team !== game.translator) meta.push(`<span class="badge">الفريق: ${game.team}</span>`);
+      modalMeta.innerHTML = meta.join("");
 
-      modalInfo.innerHTML = `
-        <p>${sanitizeDesc(game.desc)}</p>
-        ${game.notes ? `<p style="color:var(--muted)">${sanitizeDesc(game.notes)}</p>` : ""}
-      `;
+      modalInfo.innerHTML = `<p>${game.desc}</p>${game.notes ? `<p style="color:var(--muted)">${game.notes}</p>` : ""}`;
 
-      if (Array.isArray(game.installSteps) && game.installSteps.length) {
+      if (game.installSteps?.length) {
         modalInstallGuide.hidden = false;
-        modalInstallGuide.innerHTML = `
-          <strong>طريقة تركيب التعريب في PPSSPP:</strong>
-          <ol>${game.installSteps.map((step) => `<li>${step}</li>`).join("")}</ol>
-        `;
+        modalInstallGuide.innerHTML = `<strong>طريقة تركيب التعريب في PPSSPP:</strong><ol>${game.installSteps.map((s) => `<li>${s}</li>`).join("")}</ol>`;
       } else {
         modalInstallGuide.hidden = true;
         modalInstallGuide.innerHTML = "";
       }
 
-      modalDownloads.innerHTML = "";
-      if (Array.isArray(game.downloads) && game.downloads.length) {
-        for (const dl of game.downloads) {
-          const a = document.createElement("a");
-          a.className = "dl-btn";
-          a.href = dl.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = dl.label || "تحميل";
-          modalDownloads.appendChild(a);
-        }
-      }
+      modalDownloads.innerHTML = (game.downloads || []).map((dl) =>
+        `<a class="dl-btn" href="${dl.url}" target="_blank" rel="noopener noreferrer">${dl.label}</a>`
+      ).join("");
 
       modalGallery.innerHTML = "";
       for (let i = 1; i <= game.galleryCount; i++) {
@@ -1263,22 +706,15 @@
         img.addEventListener("click", () => {
           lightboxImg.src = img.src;
           lightbox.hidden = false;
-          syncBodyScrollLock();
+          syncScrollLock();
         });
         modalGallery.appendChild(img);
       }
 
-      if (game.youtubeId && game.youtubeId.trim()) {
+      if (game.youtubeId) {
         videoSection.hidden = false;
         pendingVideoMsg.hidden = true;
-        videoMount.innerHTML = `
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(game.youtubeId.trim())}"
-            title="فيديو ${game.titleAr}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        `;
+        videoMount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(game.youtubeId)}" title="فيديو ${game.titleAr}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       } else {
         videoSection.hidden = true;
         videoMount.innerHTML = "";
@@ -1287,78 +723,28 @@
 
       gameModal.hidden = false;
       gameModal.querySelector(".modal-card").scrollTop = 0;
-      syncBodyScrollLock();
+      syncScrollLock();
     }
 
-    function closeModal() {
-      gameModal.hidden = true;
-      videoMount.innerHTML = "";
-      syncBodyScrollLock();
-    }
+    function closeModal() { gameModal.hidden = true; videoMount.innerHTML = ""; syncScrollLock(); }
+    function setDrawer(open) { drawer.hidden = !open; drawerBackdrop.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); syncScrollLock(); }
 
-    function setDrawer(open) {
-      drawer.hidden = !open;
-      drawerBackdrop.hidden = !open;
-      menuBtn.setAttribute("aria-expanded", String(open));
-      syncBodyScrollLock();
-    }
-
-    searchInput.addEventListener("input", (e) => {
-      state.query = e.target.value;
-      clearSearchBtn.hidden = !state.query;
-      renderGrid();
-    });
-
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      state.query = "";
-      clearSearchBtn.hidden = true;
-      renderGrid();
-      searchInput.focus();
-    });
-
-    sortSelect.addEventListener("change", (e) => {
-      state.sort = e.target.value;
-      renderGrid();
-    });
-
-    chipsBar.querySelectorAll("[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => applyFilter(btn.dataset.filter, btn.dataset.label));
-    });
-
+    searchInput.addEventListener("input", (e) => { state.query = e.target.value; clearSearchBtn.hidden = !state.query; renderGrid(); });
+    clearSearchBtn.addEventListener("click", () => { searchInput.value = ""; state.query = ""; clearSearchBtn.hidden = true; renderGrid(); searchInput.focus(); });
+    sortSelect.addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
+    chipsBar.querySelectorAll("[data-filter]").forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter, btn.dataset.label)));
     menuBtn.addEventListener("click", () => setDrawer(drawer.hidden));
     closeDrawerBtn.addEventListener("click", () => setDrawer(false));
     drawerBackdrop.addEventListener("click", () => setDrawer(false));
-
-    drawer.querySelectorAll("[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setDrawer(false);
-        applyFilter(btn.dataset.filter, btn.dataset.label);
-      });
-    });
-
+    drawer.querySelectorAll("[data-filter]").forEach((btn) => btn.addEventListener("click", () => { setDrawer(false); applyFilter(btn.dataset.filter, btn.dataset.label); }));
     closeModalBtn.addEventListener("click", closeModal);
-    gameModal.addEventListener("click", (e) => {
-      if (e.target === gameModal) closeModal();
-    });
-
-    lightbox.addEventListener("click", () => {
-      lightbox.hidden = true;
-      lightboxImg.src = "";
-      syncBodyScrollLock();
-    });
-
+    gameModal.addEventListener("click", (e) => { if (e.target === gameModal) closeModal(); });
+    lightbox.addEventListener("click", () => { lightbox.hidden = true; lightboxImg.src = ""; syncScrollLock(); });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!lightbox.hidden) {
-          lightbox.hidden = true;
-          lightboxImg.src = "";
-          syncBodyScrollLock();
-        } else if (!gameModal.hidden) {
-          closeModal();
-        } else if (!drawer.hidden) {
-          setDrawer(false);
-        }
+        if (!lightbox.hidden) { lightbox.hidden = true; lightboxImg.src = ""; syncScrollLock(); }
+        else if (!gameModal.hidden) closeModal();
+        else if (!drawer.hidden) setDrawer(false);
       }
     });
 
