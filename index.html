@@ -1025,25 +1025,32 @@
     ];
 
     const IMG_EXTS = ["jpg", "jpeg", "png", "webp"];
+    const RAW_FALLBACK_SLUGS = new Set(["final-fantasy-3", "the-warriors"]);
+    const RAW_BASE = "https://raw.githubusercontent.com/ghost1298op-max/psp-arabic-vault/main";
 
-    function loadWithFallback(imgEl, basePath, onExhausted) {
+    function buildCandidateUrls(slug, fileBase) {
+      const urls = [];
+      for (const ext of IMG_EXTS) {
+        urls.push(`assets/games/${slug}/${fileBase}.${ext}`);
+      }
+      if (RAW_FALLBACK_SLUGS.has(slug)) {
+        for (const ext of IMG_EXTS) {
+          urls.push(`${RAW_BASE}/assets/games/${slug}/${fileBase}.${ext}`);
+        }
+      }
+      return urls;
+    }
+
+    function loadWithFallback(imgEl, slug, fileBase, onExhausted) {
+      const candidates = buildCandidateUrls(slug, fileBase);
       let idx = 0;
-      let retriedCache = false;
 
       const tryNext = () => {
-        if (idx >= IMG_EXTS.length) {
-          if (!retriedCache) {
-            retriedCache = true;
-            idx = 0;
-            const ext = IMG_EXTS[idx++];
-            imgEl.src = `${basePath}.${ext}?v=${Date.now()}`;
-            return;
-          }
+        if (idx >= candidates.length) {
           if (typeof onExhausted === "function") onExhausted();
           return;
         }
-        const ext = IMG_EXTS[idx++];
-        imgEl.src = `${basePath}.${ext}`;
+        imgEl.src = candidates[idx++];
       };
 
       imgEl.addEventListener("error", tryNext);
@@ -1204,7 +1211,7 @@
 
         const img = card.querySelector("img");
         const fallback = card.querySelector(".cover-fallback");
-        loadWithFallback(img, `assets/games/${game.slug}/cover`, () => {
+        loadWithFallback(img, game.slug, "cover", () => {
           img.hidden = true;
           fallback.hidden = false;
         });
@@ -1266,7 +1273,7 @@
         const img = document.createElement("img");
         img.alt = `صورة ${i} من ${game.titleAr}`;
         img.loading = "lazy";
-        loadWithFallback(img, `assets/games/${game.slug}/${i}`);
+        loadWithFallback(img, game.slug, String(i), () => img.remove());
         img.addEventListener("click", () => {
           lightboxImg.src = img.src;
           lightbox.hidden = false;
