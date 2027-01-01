@@ -404,21 +404,17 @@
     .social-link:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ===== إصلاح تناسق الصور ===== */
-    .cover-wrap { aspect-ratio: 7 / 12; isolation: isolate; }
-    .cover-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -20px;
-      background: var(--img) center / cover no-repeat;
-      filter: blur(16px) brightness(0.75);
-    }
-    .cover-wrap img { position: relative; min-height: 0; }
+    .cover-wrap { aspect-ratio: 7 / 12; }
+    .cover-wrap img { object-fit: fill; min-height: 0; }
 
-    .modal-cover-box { width: min(100%, 340px); max-height: none; align-self: center; flex-shrink: 0; }
-    .modal-cover-box img { width: 100%; height: auto; max-height: none; }
+    .modal-hero { flex-direction: row; align-items: flex-start; }
+    .modal-cover-box { width: 110px; flex-shrink: 0; aspect-ratio: 7 / 12; max-height: none; }
+    .modal-cover-box img { width: 100%; height: 100%; max-height: none; object-fit: fill; min-height: 0; }
+    .modal-hero-side { flex: 1; }
 
-    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
-    .gallery-grid img { aspect-ratio: 20 / 9; height: auto; }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery-grid img { aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+    @media (min-width: 720px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
     [hidden] { display: none !important; }
   </style>
@@ -955,7 +951,6 @@
             <img class="${stretchClass}" alt="${game.titleAr}" loading="lazy" />
             <div class="cover-fallback" hidden>غلاف ${game.titleAr} غير متوفر</div>
             ${game.badge ? `<span class="card-tag">${game.badge}</span>` : ""}
-            <span class="card-format">${formatLabel}</span>
           </div>
           <div class="card-body">
             <h2 class="card-title">${game.titleAr}</h2>
@@ -965,6 +960,7 @@
               <span class="badge">${game.categoryAr}</span>
               <span class="badge">${dlCount ? `${dlCount} رابط` : "بدون رابط"}</span>
               ${videoBadge}
+              <span class="badge">${formatLabel}</span>
             </div>
             <p class="card-desc">${game.desc}</p>
           </div>
@@ -972,7 +968,6 @@
 
         const img = card.querySelector("img");
         const fallback = card.querySelector(".cover-fallback");
-        img.addEventListener("load", () => img.parentElement.style.setProperty("--img", `url("${img.getAttribute("src")}")`));
         loadWithFallback(img, `assets/games/${game.slug}/cover`, () => {
           img.hidden = true;
           fallback.hidden = false;
