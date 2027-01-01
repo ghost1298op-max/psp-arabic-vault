@@ -8,7 +8,6 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ghost1298op-max.github.io/psp-arabic-vault/" />
 
-  <!-- أيقونة الموقع ووسوم المشاركة والبحث -->
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="shortcut icon" type="image/png" href="assets/logo.png" />
   <link rel="apple-touch-icon" href="assets/logo.png" />
@@ -197,14 +196,13 @@
     }
     .card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-    /* إطار موحد لجميع البطاقات بدون قص وبدون كسر للصفوف */
     .cover-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 5 / 8;
       background: var(--cover-bg);
       overflow: hidden;
-      padding: 4px;
+      padding: 0;
       display: grid;
       place-items: center;
     }
@@ -223,6 +221,9 @@
       object-fit: contain;
       object-position: center;
       display: block;
+    }
+    .cover-wrap img.cover-stretch {
+      object-fit: fill;
     }
     .cover-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); }
 
@@ -284,22 +285,22 @@
     .modal-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 12px; margin-bottom: 12px; background: var(--panel); border-bottom: 1px solid var(--border); }
     .modal-title { margin: 0; font-size: 1.1rem; line-height: 1.35; }
 
+    /* غلاف كبير وواضح في أعلى نافذة معلومات اللعبة بدون زوائد أو حواف */
     .modal-hero {
-      display: grid;
-      grid-template-columns: 116px 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
-      align-items: start;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .modal-cover-box {
-      width: 116px;
-      aspect-ratio: 5 / 8;
-      border-radius: 10px;
+      width: 100%;
+      max-height: 430px;
+      border-radius: 14px;
       background: var(--cover-bg);
       border: 1px solid var(--border);
       overflow: hidden;
-      padding: 4px;
+      padding: 0;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -308,18 +309,17 @@
     .modal-cover-box img {
       width: 100%;
       height: 100%;
+      max-height: 430px;
       object-fit: contain;
       object-position: center;
       display: block;
     }
 
-    .modal-hero-side { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-
-    @media (max-width: 480px) {
-      .modal-hero { grid-template-columns: 98px 1fr; gap: 10px; }
-      .modal-cover-box { width: 98px; }
+    .modal-cover-box img.cover-stretch {
+      object-fit: fill;
     }
 
+    .modal-hero-side { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
     .modal-meta { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .info-box, .install-guide { margin: 0 0 12px; padding: 12px; border-radius: 12px; font-size: 0.88rem; }
@@ -352,12 +352,13 @@
 
     .section-heading { margin: 14px 0 8px; font-size: 0.96rem; color: var(--accent-2); }
 
+    /* صور التجربة متناسقة وممتلئة داخل الإطار */
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
     .gallery-grid img {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: contain;
-      padding: 4px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      padding: 0;
       background: var(--cover-bg);
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -528,6 +529,13 @@
   <div id="lightbox" class="lightbox" hidden><img id="lightboxImg" alt="معاينة الصورة" /></div>
 
   <script>
+    const STRETCH_SLUGS = new Set([
+      "cuphead-rust",
+      "ff3-ar",
+      "legend-of-heroes-3-song-of-the-ocean",
+      "warriors-ar"
+    ]);
+
     const GAMES = [
       {
         slug: "cuphead-rust",
@@ -930,9 +938,11 @@
           videoBadge = `<span class="badge badge-warn">قيد الرفع</span>`;
         }
 
+        const stretchClass = STRETCH_SLUGS.has(game.slug) ? "cover-stretch" : "";
+
         card.innerHTML = `
           <div class="cover-wrap">
-            <img alt="${game.titleAr}" loading="lazy" />
+            <img class="${stretchClass}" alt="${game.titleAr}" loading="lazy" />
             <div class="cover-fallback" hidden>غلاف ${game.titleAr} غير متوفر</div>
             ${game.badge ? `<span class="card-tag">${game.badge}</span>` : ""}
             <span class="card-format">${formatLabel}</span>
@@ -968,6 +978,7 @@
       modalTitle.textContent = game.titleAr;
 
       modalCoverBox.hidden = false;
+      modalCoverImg.className = STRETCH_SLUGS.has(game.slug) ? "cover-stretch" : "";
       modalCoverImg.alt = `غلاف ${game.titleAr}`;
       loadWithFallback(modalCoverImg, `assets/games/${game.slug}/cover`, () => {
         modalCoverBox.hidden = true;
