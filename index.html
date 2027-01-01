@@ -32,7 +32,6 @@
   </script>
 
   <style>
-    /* متغيرات الألوان: الوضع المظلم الافتراضي والوضع الفاتح */
     :root,
     :root[data-theme="dark"] {
       --bg: #0b0f19;
@@ -88,7 +87,6 @@
 
     body.modal-open { overflow: hidden; touch-action: none; }
 
-    /* الشريط العلوي */
     .topbar {
       position: sticky;
       top: 0;
@@ -104,7 +102,7 @@
     }
 
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .app-icon { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; border: 1px solid var(--badge-border); background: var(--panel-2); }
+    .app-icon { width: 40px; height: 40px; border-radius: 12px; object-fit: contain; padding: 2px; border: 1px solid var(--badge-border); background: var(--panel-2); }
     .brand-title { margin: 0; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { margin: 0; font-size: 0.75rem; color: var(--muted); }
 
@@ -126,7 +124,6 @@
     .hamburger { width: 19px; display: grid; gap: 4px; }
     .hamburger span { display: block; height: 2.2px; border-radius: 999px; background: currentColor; }
 
-    /* الحاوية وأدوات البحث والفلترة */
     .container { max-width: 1240px; margin: 0 auto; padding: 14px 12px 36px; }
     .controls-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; }
     @media (max-width: 640px) { .controls-row { grid-template-columns: 1fr; } }
@@ -183,7 +180,6 @@
 
     .stats-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 0.84rem; }
 
-    /* شبكة بطاقات الألعاب */
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     @media (min-width: 720px) { .grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 16px; } }
 
@@ -191,7 +187,7 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
+      overflow: visible;
       display: flex;
       flex-direction: column;
       cursor: pointer;
@@ -202,11 +198,20 @@
     .card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
     /* عرض الغلاف كاملاً بدون قص في البطاقة */
-    .cover-wrap { position: relative; width: 100%; aspect-ratio: 2 / 3; background: var(--cover-bg); overflow: hidden; display: grid; place-items: center; }
+    .cover-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: var(--cover-bg);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
     .cover-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .cover-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 0.8rem; color: var(--muted); background: var(--panel-2); }
 
-    /* شارات الغلاف: جديد في اليمين، وصيغة الملف في اليسار */
     .card-tag {
       position: absolute;
       top: 8px;
@@ -235,9 +240,9 @@
       letter-spacing: 0.3px;
     }
 
-    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    @media (min-width: 720px) { .card-body { padding: 13px; gap: 6px; } }
-    .card-title { margin: 0; font-size: 0.88rem; font-weight: 700; line-height: 1.3; }
+    .card-body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    @media (min-width: 720px) { .card-body { padding: 13px 13px 15px; gap: 6px; } }
+    .card-title { margin: 0; font-size: 0.88rem; font-weight: 700; line-height: 1.35; }
     @media (min-width: 720px) { .card-title { font-size: 1rem; } }
     .card-sub { margin: 0; font-size: 0.72rem; color: var(--accent-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .meta-line { margin: 0; font-size: 0.73rem; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -252,20 +257,17 @@
       .card-desc { display: -webkit-box; margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     }
 
-    /* القائمة الجانبية */
     .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.65); }
     .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(290px, 84vw); z-index: 70; background: var(--panel); border-left: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
     .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .drawer-btn { width: 100%; text-align: right; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 0.9rem; cursor: pointer; }
     .drawer-btn.active { border-color: var(--accent); background: var(--badge-bg); }
 
-    /* نافذة تفاصيل اللعبة */
     .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 12px; background: rgba(0, 0, 0, 0.82); overscroll-behavior: contain; }
-    .modal-card { width: min(860px, 100%); max-height: 88vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
-    .modal-top { position: sticky; top: -16px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 12px; margin-bottom: 10px; background: var(--panel); border-bottom: 1px solid var(--border); }
-    .modal-title { margin: 0; font-size: 1.1rem; }
+    .modal-card { width: min(860px, 100%); max-height: 88vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 0 16px 20px; box-shadow: var(--shadow); }
+    .modal-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 12px; margin-bottom: 12px; background: var(--panel); border-bottom: 1px solid var(--border); }
+    .modal-title { margin: 0; font-size: 1.1rem; line-height: 1.35; }
 
-    /* ترويسة معلومات الملف: غلاف صغير بدون قص + بيانات بجانبه */
     .modal-hero {
       display: grid;
       grid-template-columns: 112px 1fr;
@@ -283,22 +285,13 @@
       overflow: hidden;
       display: grid;
       place-items: center;
+      padding: 4px;
       cursor: pointer;
     }
 
-    .modal-cover-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+    .modal-cover-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-    .modal-hero-side {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .modal-hero-side { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 
     @media (max-width: 480px) {
       .modal-hero { grid-template-columns: 96px 1fr; gap: 10px; }
@@ -311,11 +304,11 @@
     .info-box { background: var(--panel-2); border: 1px solid var(--border); }
     .info-box p { margin: 0 0 6px; }
     .info-box p:last-child { margin-bottom: 0; }
+    .rights-note { margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
     .install-guide { background: var(--badge-bg); border: 1px solid var(--badge-border); }
     .install-guide strong { color: var(--accent); display: block; margin-bottom: 6px; }
     .install-guide ol { margin: 0; padding-right: 18px; }
 
-    /* أزرار التحميل المحسّنة */
     .downloads-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .dl-btn {
       display: inline-flex;
@@ -332,17 +325,61 @@
       box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
       transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
     }
-    .dl-btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 12px 24px rgba(2, 132, 199, 0.45); }
-    .dl-btn:active { transform: translateY(0); }
+    .dl-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
     .dl-btn::before { content: "⬇"; font-size: 0.95rem; line-height: 1; }
 
     .section-heading { margin: 14px 0 8px; font-size: 0.96rem; color: var(--accent-2); }
+
+    /* إصلاح قص الصور من الأسفل في المعرض */
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-    .gallery-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--cover-bg); border-radius: 10px; border: 1px solid var(--border); cursor: pointer; }
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      padding: 4px;
+      background: var(--cover-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+    }
 
     .video-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--border); }
     .video-frame iframe { width: 100%; height: 100%; border: 0; }
     .pending-video { margin: 0; padding: 12px; border-radius: 12px; background: var(--panel-2); border: 1px dashed var(--border); color: var(--muted); font-size: 0.86rem; }
+
+    /* قسم التعليقات */
+    .comments-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .comment-form { display: grid; gap: 8px; }
+    .comment-input, .comment-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .comment-textarea { min-height: 70px; resize: vertical; }
+    .comment-submit {
+      justify-self: start;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--badge-bg);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .comments-list { display: flex; flex-direction: column; gap: 8px; }
+    .comment-item { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+    .comment-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .comment-author { font-weight: 700; color: var(--accent); }
+    .comment-text { margin: 0; font-size: 0.86rem; white-space: pre-wrap; word-break: break-word; }
+    .comment-del { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.78rem; padding: 2px 6px; }
+    .comment-del:hover { color: #f87171; }
 
     .lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.94); }
     .lightbox img { max-width: 100%; max-height: 86vh; object-fit: contain; border-radius: 12px; }
@@ -385,7 +422,6 @@
       </select>
     </div>
 
-    <!-- أزرار التصنيفات السريعة -->
     <div id="chipsBar" class="chips-bar">
       <button type="button" class="chip-btn active" data-filter="all" data-label="الكل">الكل</button>
       <button type="button" class="chip-btn" data-filter="action" data-label="أكشن ومغامرات">أكشن ومغامرات</button>
@@ -407,6 +443,7 @@
         <a class="social-link" href="https://www.youtube.com/@Ghost-j9g4g" target="_blank" rel="noopener noreferrer">YouTube: @Ghost-j9g4g</a>
         <a class="social-link" href="https://www.tiktok.com/@ghost24o0" target="_blank" rel="noopener noreferrer">TikTok: @ghost24o0</a>
       </div>
+      <div>جميع الحقوق محفوظة لأصحابها — الألعاب والعلامات التجارية تعود لناشريها ومطوريها، والتعريب يُنسب لفرقه وأصحابه.</div>
       <div>خزنة PSP العربية © 2027</div>
     </footer>
   </main>
@@ -455,18 +492,22 @@
         <div id="videoSection" hidden><div id="videoMount" class="video-frame"></div></div>
         <p id="pendingVideoMsg" class="pending-video" hidden>فيديو التجربة قيد الرفع وسيتم إضافته في التحديث القادم.</p>
       </div>
+
+      <h3 class="section-heading">التعليقات</h3>
+      <div class="comments-box">
+        <form id="commentForm" class="comment-form">
+          <input id="commentAuthor" class="comment-input" type="text" maxlength="40" placeholder="اسمك (اختياري)" />
+          <textarea id="commentText" class="comment-textarea" maxlength="400" placeholder="اكتب رأيك أو ملاحظتك حول اللعبة أو التعريب..." required></textarea>
+          <button type="submit" class="comment-submit">إضافة تعليق</button>
+        </form>
+        <div id="commentsList" class="comments-list"></div>
+      </div>
     </div>
   </div>
 
   <div id="lightbox" class="lightbox" hidden><img id="lightboxImg" alt="معاينة الصورة" /></div>
 
   <script>
-    /* بيانات الألعاب والبورتات:
-       - slug: اسم مجلد الصور داخل assets/games/
-       - format: صيغة الملف (CHD أو ISO أو PORT)
-       - badge: شارة مثل "جديد"
-       - hidePendingVideo: إخفاء قسم الفيديو وعبارة "قيد الرفع"
-    */
     const GAMES = [
       {
         slug: "cuphead-rust",
@@ -702,7 +743,7 @@
     ];
 
     const IMG_EXTS = ["jpg", "jpeg", "png", "webp"];
-    const state = { query: "", category: "all", categoryLabel: "الكل", sort: "featured" };
+    const state = { query: "", category: "all", categoryLabel: "الكل", sort: "featured", activeSlug: "" };
 
     const themeBtn = document.getElementById("themeBtn");
     const gamesGrid = document.getElementById("gamesGrid");
@@ -730,10 +771,13 @@
     const videoSection = document.getElementById("videoSection");
     const videoMount = document.getElementById("videoMount");
     const pendingVideoMsg = document.getElementById("pendingVideoMsg");
+    const commentForm = document.getElementById("commentForm");
+    const commentAuthor = document.getElementById("commentAuthor");
+    const commentText = document.getElementById("commentText");
+    const commentsList = document.getElementById("commentsList");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
 
-    /* تجربة امتدادات الصور بالترتيب وإخفاء العنصر إذا لم توجد أي صورة */
     function loadWithFallback(imgEl, basePath, onExhausted) {
       let idx = 0;
       const tryNext = () => {
@@ -787,6 +831,57 @@
       if (game.translator) parts.push(`المعرّب: ${game.translator}`);
       if (game.team && game.team !== game.translator) parts.push(`الفريق: ${game.team}`);
       return parts.join(" — ") || "من فريق مجد للتعريب";
+    }
+
+    function getComments(slug) {
+      try {
+        const raw = localStorage.getItem(`psp_vault_comments_${slug}`);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveComments(slug, list) {
+      try { localStorage.setItem(`psp_vault_comments_${slug}`, JSON.stringify(list)); } catch (_) {}
+    }
+
+    function renderComments(slug) {
+      const list = getComments(slug);
+      commentsList.innerHTML = "";
+      if (!list.length) {
+        commentsList.innerHTML = `<p style="margin:0;color:var(--muted);font-size:0.84rem">لا توجد تعليقات بعد. كن أول من يشارك رأيه.</p>`;
+        return;
+      }
+      list.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.className = "comment-item";
+        const head = document.createElement("div");
+        head.className = "comment-head";
+        const author = document.createElement("span");
+        author.className = "comment-author";
+        author.textContent = c.author || "زائر";
+        const right = document.createElement("div");
+        const date = document.createElement("span");
+        date.textContent = c.date || "";
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "comment-del";
+        del.textContent = "حذف";
+        del.addEventListener("click", () => {
+          const next = getComments(slug).filter((_, i) => i !== idx);
+          saveComments(slug, next);
+          renderComments(slug);
+        });
+        right.append(date, del);
+        head.append(author, right);
+        const body = document.createElement("p");
+        body.className = "comment-text";
+        body.textContent = c.text;
+        item.append(head, body);
+        commentsList.appendChild(item);
+      });
     }
 
     function renderGrid() {
@@ -849,6 +944,7 @@
     }
 
     function openModal(game) {
+      state.activeSlug = game.slug;
       modalTitle.textContent = game.titleAr;
 
       modalCoverBox.hidden = false;
@@ -878,7 +974,11 @@
       }
       modalMeta.innerHTML = meta.join("");
 
-      modalInfo.innerHTML = `<p>${game.desc}</p>${game.notes ? `<p style="color:var(--muted)">${game.notes}</p>` : ""}`;
+      modalInfo.innerHTML = `
+        <p>${game.desc}</p>
+        ${game.notes ? `<p style="color:var(--muted)">${game.notes}</p>` : ""}
+        <p class="rights-note">جميع الحقوق محفوظة لأصحابها — حقوق اللعبة تعود لناشريها ومطوريها، وحقوق التعريب تعود لفرقه وأصحابه.</p>
+      `;
 
       if (game.installSteps?.length) {
         modalInstallGuide.hidden = false;
@@ -923,12 +1023,28 @@
         pendingVideoMsg.hidden = false;
       }
 
+      renderComments(game.slug);
+
       gameModal.hidden = false;
       gameModal.querySelector(".modal-card").scrollTop = 0;
       syncScrollLock();
     }
 
-    function closeModal() { gameModal.hidden = true; videoMount.innerHTML = ""; syncScrollLock(); }
+    commentForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!state.activeSlug) return;
+      const text = commentText.value.trim();
+      if (!text) return;
+      const author = commentAuthor.value.trim() || "زائر";
+      const now = new Date().toLocaleDateString("ar-IQ");
+      const list = getComments(state.activeSlug);
+      list.unshift({ author, text, date: now });
+      saveComments(state.activeSlug, list);
+      commentText.value = "";
+      renderComments(state.activeSlug);
+    });
+
+    function closeModal() { gameModal.hidden = true; videoMount.innerHTML = ""; state.activeSlug = ""; syncScrollLock(); }
     function setDrawer(open) { drawer.hidden = !open; drawerBackdrop.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); syncScrollLock(); }
 
     searchInput.addEventListener("input", (e) => { state.query = e.target.value; clearSearchBtn.hidden = !state.query; renderGrid(); });
